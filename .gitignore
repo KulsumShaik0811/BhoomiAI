@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+.next/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# ML generated files
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime uploaded images
+server/api/uploads/
+!.env.local.example
