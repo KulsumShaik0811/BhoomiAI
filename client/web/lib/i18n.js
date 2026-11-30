@@ -12,6 +12,7 @@ const en = {
   "nav.analyze": "Analyze",
   "nav.history": "History",
   "nav.logout": "Log out",
+  "pwa.install": "Install app",
   "lang.label": "Language",
 
   "auth.tagline": "Know your soil. Grow with confidence.",
@@ -171,6 +172,7 @@ const hi = {
   "nav.analyze": "जाँच करें",
   "nav.history": "इतिहास",
   "nav.logout": "लॉग आउट",
+  "pwa.install": "ऐप इंस्टॉल करें",
   "lang.label": "भाषा",
 
   "auth.tagline": "अपनी मिट्टी को जानें, भरोसे के साथ उगाएँ।",
@@ -330,6 +332,7 @@ const kn = {
   "nav.analyze": "ವಿಶ್ಲೇಷಿಸಿ",
   "nav.history": "ಇತಿಹಾಸ",
   "nav.logout": "ಲಾಗ್ ಔಟ್",
+  "pwa.install": "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
   "lang.label": "ಭಾಷೆ",
 
   "auth.tagline": "ನಿಮ್ಮ ಮಣ್ಣನ್ನು ತಿಳಿಯಿರಿ, ವಿಶ್ವಾಸದಿಂದ ಬೆಳೆಯಿರಿ.",

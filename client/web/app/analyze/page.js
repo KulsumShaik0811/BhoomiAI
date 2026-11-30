@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnalysisView } from "../../components/AnalysisCard";
 import AnalyzingOverlay from "../../components/AnalyzingOverlay";
 import AppHeader from "../../components/AppHeader";
+import InstallButton from "../../components/InstallButton";
 import LabValuesForm, { EMPTY_LAB_VALUES, readLabValues } from "../../components/LabValuesForm";
 import PhotoCapture from "../../components/PhotoCapture";
 import { RecommendationView } from "../../components/RecommendationCard";
@@ -171,6 +172,7 @@ function AnalyzeContent() {
         <div className="hero">
           <h1>{t("analyze.hello", { name: firstName })} 👋</h1>
           <p>{t("analyze.intro")}</p>
+          <InstallButton />
         </div>
 
         <section className="card">
