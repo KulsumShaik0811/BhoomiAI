@@ -1,10 +1,62 @@
 # BhoomiAI
 
-Soil analysis and crop and fertilizer advice for farmers. Take a soil photo, enter six lab readings
-(N, P, K, pH, organic matter, moisture), and get a health score, plain-language actions, crop and fertilizer
-suggestions, a PDF report and a read-aloud version in English, Hindi or Kannada.
+**AI soil analysis and crop advice for farmers, from a phone photo and six lab readings.**
 
-Built for the Infosys Springboard internship.
+Live demo (frontend): https://bhoomi-ai-liart.vercel.app  
+Built for the Infosys Springboard virtual internship (AI domain).
+
+## The problem
+
+A Soil Health Card is a table of numbers. Most farmers cannot tell from it what is wrong with their soil, what to add, or
+which crop suits it, and advice from an agriculture officer is not always within reach. Reports are also in English, and
+farmers rarely track how a field changes from one season to the next.
+
+## What BhoomiAI does
+
+1. The farmer takes a **photo of the soil** and types the **six readings** from the lab report: nitrogen, phosphorus,
+   potassium, pH, organic matter and moisture.
+2. The app returns, in seconds:
+   * a **soil health score** (0 to 100) with a rating for each reading (low, medium, high; pH band),
+   * **plain-language actions**, most urgent first,
+   * the **soil type** recognised from the photo,
+   * **suggested crops** and **fertilizers**, with a warning when a suggestion conflicts with the ratings,
+   * a **PDF report**, and a **read-aloud** version.
+3. Everything is available in **English, Hindi and Kannada**.
+4. The farmer can **save** the result. Saved tests appear on a **History** page as cards with the photo and values.
+5. It installs on a phone like an app (PWA).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Analyze page](docs/screenshots/01-analyze.png) **Analyze**: photo and six lab values | ![Result](docs/screenshots/02-result.png) **Result**: score, ratings, actions, crops and fertilizers |
+| ![Analyzing animation](docs/screenshots/03-analyzing.png) **While analyzing**: animation and farming tips | ![History](docs/screenshots/04-history.png) **History**: saved tests as cards |
+| ![Hindi](docs/screenshots/05-hindi.png) **Hindi** (Kannada works the same way) | ![API docs](docs/screenshots/06-api-docs.png) **Backend API** (FastAPI docs) |
+
+## How it works
+
+```
+ soil photo ──► CNN (EfficientNet-B0) ──► soil type probabilities ─┐
+                                                                   ├─► crop and fertilizer models ─► suggestions
+ six lab values ─► rule-based Soil Health Card analysis ───────────┤
+                         │                                         │
+                         └─► score, ratings, actions ◄── consistency check (rules win over ML)
+```
+
+* The **rules** follow Soil Health Card ranges and drive the score and the advice. They are the source of truth.
+* The **photo model** finds the soil type (Alluvial, Arid, Black, Laterite, Mountain, Red, Yellow).
+* The **crop and fertilizer models** take the lab values and the soil type. When their suggestion contradicts the
+  rules, the app shows a warning instead of hiding it.
+* No public dataset pairs a soil photo with lab values, so the photo and the numbers are combined at prediction time.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16 (App Router), React, plain CSS, PWA with a service worker |
+| Backend | FastAPI, SQLAlchemy, MySQL, JWT login, reportlab for PDF |
+| ML | PyTorch (EfficientNet-B0), scikit-learn random forests, OpenCV |
+| Hosting | Vercel (frontend), laptop with Cloudflare Tunnel (backend demo) |
 
 ## What it does
 
