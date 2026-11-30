@@ -934,3 +934,366 @@ a {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* =====================================================================
+   Design refresh. Idea: the three soils the app recognises (black, red, alluvial)
+   are the brand's colour strip, and the one animated moment is the analyzing screen.
+   Everything else stays quiet.
+   ===================================================================== */
+:root {
+  --bg: #eef2ea;
+  --ink-soil: #2b211b;
+  --soil-black: #3b2f29;
+  --soil-red: #b5523a;
+  --soil-alluvial: #d6b883;
+  --radius: 20px;
+  --shadow: 0 1px 0 rgba(43, 33, 27, 0.04), 0 14px 32px -16px rgba(43, 33, 27, 0.22);
+  --line: #dfe3d6;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(900px 340px at 50% -140px, #cfe6d6 0%, rgba(207, 230, 214, 0) 70%);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.topbar {
+  background: rgba(238, 242, 234, 0.88);
+  border-bottom: 0;
+}
+
+/* the three-soil strip under the header */
+.topbar::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--soil-black) 0 34%, var(--soil-red) 34% 67%, var(--soil-alluvial) 67% 100%);
+  opacity: 0.85;
+}
+
+.savebar {
+  background: linear-gradient(to top, var(--bg) 70%, rgba(238, 242, 234, 0));
+}
+
+.card {
+  border-color: var(--line);
+}
+
+.step-num {
+  background: var(--ink-soil);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #37894f, var(--brand));
+  box-shadow: 0 10px 20px -8px rgba(46, 125, 79, 0.55);
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: 0 6px 16px -8px rgba(43, 33, 27, 0.3);
+}
+
+.photo-btn {
+  border-color: #aecdb8;
+  background: #f3f9f4;
+}
+
+.hcard,
+.thumb-card,
+.test-card {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.hcard:hover {
+  box-shadow: 0 1px 0 rgba(43, 33, 27, 0.04), 0 18px 36px -16px rgba(43, 33, 27, 0.3);
+}
+
+.empty {
+  background: #f8faf5;
+  border-color: #c9d3c3;
+}
+
+/* ---------- score ring ---------- */
+.ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke-width: 9;
+}
+
+.ring-track {
+  stroke: #e6eae0;
+}
+
+.ring-fill {
+  stroke: var(--score);
+  stroke-linecap: round;
+  stroke-dashoffset: var(--to);
+  animation: ring-fill 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--c);
+  }
+}
+
+/* ---------- range bars: where the value sits between the cut-offs ---------- */
+.gauge {
+  position: relative;
+  display: flex;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  overflow: visible;
+}
+
+.zone {
+  height: 100%;
+}
+
+.zone:first-of-type {
+  border-radius: 999px 0 0 999px;
+}
+
+.zone:nth-last-of-type(2) {
+  border-radius: 0 999px 999px 0;
+}
+
+.zone-bad { background: #ecb9a8; }
+.zone-watch { background: #f2dc99; }
+.zone-good { background: #a8d4b2; }
+.zone-high { background: #86bba6; }
+
+.gauge-pin {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink-soil);
+  box-shadow: 0 1px 4px rgba(43, 33, 27, 0.35);
+  animation: pin-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+@keyframes pin-in {
+  from {
+    left: 0;
+  }
+}
+
+/* ---------- analyzing screen ---------- */
+.analyzing {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(238, 242, 234, 0.94);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.analyzing-box {
+  width: min(380px, 100%);
+  text-align: center;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.analyzing-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.analyzing-bar {
+  height: 6px;
+  margin: 14px auto 10px;
+  width: 70%;
+  border-radius: 999px;
+  background: #d9e2d3;
+  overflow: hidden;
+}
+
+.analyzing-bar span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+.analyzing-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tipcard {
+  min-height: 116px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--soil-red);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.tipcard-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soil-red);
+}
+
+.tipcard-text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  animation: tip-in 0.5s ease both;
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* seedling: the resting state is fully grown, so with reduced motion the picture is still complete */
+.stem {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+  animation: stem-grow 6s ease-in-out infinite;
+}
+
+.leaf path {
+  transform-box: fill-box;
+  animation: leaf-pop 6s ease-in-out infinite;
+}
+
+.leaf-l path {
+  transform-origin: 100% 60%;
+}
+
+.leaf-r path {
+  transform-origin: 0% 60%;
+  animation-delay: 0.25s;
+}
+
+.seedling {
+  animation: seedling-reset 6s ease-in-out infinite;
+}
+
+@keyframes stem-grow {
+  0%, 8% { stroke-dashoffset: 60; }
+  42%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes leaf-pop {
+  0%, 36% { transform: scale(0); }
+  54%, 100% { transform: scale(1); }
+}
+
+@keyframes seedling-reset {
+  0%, 90% { opacity: 1; }
+  97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 18s linear infinite;
+}
+
+.cloud {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+.drop {
+  animation: fall 1.1s linear infinite;
+}
+
+.d2 {
+  animation-delay: 0.35s;
+}
+
+.d3 {
+  animation-delay: 0.7s;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
+
+/* ---------- sign-in pages ---------- */
+.auth-wrap {
+  background-image: linear-gradient(to top, var(--soil-black) 0 3px, transparent 3px),
+    radial-gradient(700px 420px at 50% -80px, #cfe6d6 0%, rgba(207, 230, 214, 0) 70%);
+}
+
+.auth-brand h1 {
+  font-size: 30px;
+  font-weight: 800;
+}

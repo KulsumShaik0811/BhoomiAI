@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnalysisView } from "../../components/AnalysisCard";
+import AnalyzingOverlay from "../../components/AnalyzingOverlay";
 import AppHeader from "../../components/AppHeader";
 import LabValuesForm, { EMPTY_LAB_VALUES, readLabValues } from "../../components/LabValuesForm";
 import PhotoCapture from "../../components/PhotoCapture";
@@ -52,6 +53,11 @@ function AnalyzeContent() {
     setNotice("");
   }
 
+  function cancelAnalyze() {
+    requestId.current += 1; // the answer is ignored when it arrives
+    setAnalyzing(false);
+  }
+
   async function onAnalyze() {
     setError("");
     setNotice("");
@@ -72,7 +78,7 @@ function AnalyzeContent() {
     } catch (err) {
       if (id === requestId.current) setError(err.message);
     } finally {
-      setAnalyzing(false);
+      if (id === requestId.current) setAnalyzing(false);
     }
   }
 
@@ -160,6 +166,7 @@ function AnalyzeContent() {
   return (
     <>
       <AppHeader />
+      <AnalyzingOverlay open={analyzing} onCancel={cancelAnalyze} />
       <main className="container">
         <div className="hero">
           <h1>{t("analyze.hello", { name: firstName })} 👋</h1>

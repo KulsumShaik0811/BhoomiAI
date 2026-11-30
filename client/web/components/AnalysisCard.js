@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "../context/LanguageContext";
 import { localizeAnalysis } from "../lib/i18n";
+import { nutrientGauge, phGauge } from "../lib/ranges";
 import { soilApi } from "../lib/api";
 
 const ICONS = { nitrogen: "🌿", phosphorus: "🌸", potassium: "🍌", organic_matter: "🍂", ph: "🧪" };
@@ -24,6 +25,45 @@ function scoreClass(score) {
   return "score-poor";
 }
 
+// Score as a ring that fills once when the result appears.
+function ScoreRing({ score }) {
+  const r = 42;
+  const circumference = 2 * Math.PI * r;
+  return (
+    <div className={`ring ${scoreClass(score)}`} role="img" aria-label={`${score} / 100`}>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle className="ring-track" cx="50" cy="50" r={r} />
+        <circle
+          className="ring-fill"
+          cx="50"
+          cy="50"
+          r={r}
+          strokeDasharray={circumference}
+          style={{ "--c": circumference, "--to": circumference * (1 - score / 100) }}
+        />
+      </svg>
+      <div className="ring-text">
+        <span className="score-num">{score}</span>
+        <span className="score-of">/100</span>
+      </div>
+    </div>
+  );
+}
+
+// Where the value sits between the low, medium and high cut-offs (or the pH bands).
+function Gauge({ rating }) {
+  const g = rating.key === "ph" ? phGauge(rating.value) : nutrientGauge(rating.key, rating.value);
+  const classes = rating.key === "ph" ? ["bad", "watch", "good", "watch", "bad"] : ["bad", "good", "high"];
+  return (
+    <div className="gauge" aria-hidden="true">
+      {g.zones.map((w, i) => (
+        <span key={i} className={`zone zone-${classes[i]}`} style={{ width: `${w}%` }} />
+      ))}
+      <span className="gauge-pin" style={{ left: `${g.at}%` }} />
+    </div>
+  );
+}
+
 // The analysis itself, from data already in hand (a saved test or an unsaved analysis).
 export function AnalysisView({ data: raw }) {
   const { t } = useLang();
@@ -31,10 +71,7 @@ export function AnalysisView({ data: raw }) {
   return (
     <section className="card analysis" aria-live="polite">
       <div className="analysis-top">
-        <div className={`score ${scoreClass(data.health_score)}`}>
-          <span className="score-num">{data.health_score}</span>
-          <span className="score-of">/100</span>
-        </div>
+        <ScoreRing score={data.health_score} />
         <div>
           <div className="analysis-title">{t("analysis.health", { label: data.health_label })}</div>
           <div className="muted" style={{ fontSize: 14 }}>
@@ -53,6 +90,7 @@ export function AnalysisView({ data: raw }) {
               <div className="rating-name">
                 {r.label}: <strong>{r.value}</strong> {r.unit}
               </div>
+              <Gauge rating={r} />
             </div>
             <span className={`badge ${levelClass(r)}`}>{r.level_label}</span>
           </div>
