@@ -1,0 +1,10 @@
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+matplotlib>=3.8
+opencv-python-headless>=4.10
+pillow>=11.0
+# Only for scripts/train_soil_cnn.py (and CNN prediction). Get the Windows command from https://pytorch.org
+# torch
+# torchvision

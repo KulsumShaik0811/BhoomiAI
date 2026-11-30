@@ -1,0 +1,81 @@
+{
+  "crop": {
+    "rows_in": 2200,
+    "dropped_missing": 0,
+    "dropped_duplicates": 0,
+    "dropped_out_of_range": 0,
+    "rows_out": 2200,
+    "classes": 22,
+    "min_per_class": 100,
+    "max_per_class": 100,
+    "counts": {
+      "paddy": 100,
+      "maize": 100,
+      "chickpea": 100,
+      "kidneybeans": 100,
+      "pigeonpeas": 100,
+      "mothbeans": 100,
+      "mungbean": 100,
+      "blackgram": 100,
+      "lentil": 100,
+      "pomegranate": 100,
+      "banana": 100,
+      "mango": 100,
+      "grapes": 100,
+      "watermelon": 100,
+      "muskmelon": 100,
+      "apple": 100,
+      "orange": 100,
+      "papaya": 100,
+      "coconut": 100,
+      "cotton": 100,
+      "jute": 100,
+      "coffee": 100
+    },
+    "features": [
+      "nitrogen",
+      "phosphorus",
+      "potassium",
+      "ph",
+      "temperature",
+      "humidity",
+      "rainfall"
+    ],
+    "scale_decision": "quantile"
+  },
+  "fertilizer": {
+    "rows_in": 99,
+    "dropped_missing": 0,
+    "dropped_duplicates": 0,
+    "dropped_out_of_range": 0,
+    "rows_out": 99,
+    "classes": 7,
+    "min_per_class": 7,
+    "max_per_class": 22,
+    "counts": {
+      "Urea": 22,
+      "DAP": 18,
+      "28-28": 17,
+      "14-35-14": 14,
+      "20-20": 14,
+      "17-17-17": 7,
+      "10-26-26": 7
+    },
+    "features": [
+      "nitrogen",
+      "phosphorus",
+      "potassium",
+      "moisture",
+      "temperature",
+      "humidity"
+    ],
+    "scale_decision": "quantile",
+    "soil_types": [
+      "black",
+      "clay",
+      "loamy",
+      "red",
+      "sandy"
+    ]
+  }
+}

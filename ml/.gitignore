@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+
+# datasets and trained models are large and re-creatable: keep them out of git
+data/raw/*
+!data/raw/.gitkeep
+data/images/*
+!data/images/.gitkeep
+data/images_clean/
+data/processed/
+models/*
+!models/.gitkeep

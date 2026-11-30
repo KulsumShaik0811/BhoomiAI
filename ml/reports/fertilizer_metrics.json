@@ -1,0 +1,117 @@
+{
+  "kind": "fertilizer",
+  "features": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "moisture"
+  ],
+  "columns": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "moisture",
+    "soil_type",
+    "crop"
+  ],
+  "classes": [
+    "10-26-26",
+    "14-35-14",
+    "17-17-17",
+    "20-20",
+    "28-28",
+    "DAP",
+    "Urea"
+  ],
+  "crops": [
+    "barley",
+    "cotton",
+    "ground nuts",
+    "maize",
+    "millets",
+    "oil seeds",
+    "paddy",
+    "pulses",
+    "sugarcane",
+    "tobacco",
+    "wheat"
+  ],
+  "soils": [
+    "black",
+    "clay",
+    "loamy",
+    "red",
+    "sandy"
+  ],
+  "quantiles": {
+    "nitrogen": {
+      "q33": 12.0,
+      "q67": 22.0,
+      "min": 4.0,
+      "max": 42.0
+    },
+    "phosphorus": {
+      "q33": 13.0,
+      "q67": 24.0,
+      "min": 0.0,
+      "max": 42.0
+    },
+    "potassium": {
+      "q33": 0.0,
+      "q67": 0.0,
+      "min": 0.0,
+      "max": 19.0
+    }
+  },
+  "scale": "quantile",
+  "medians": {
+    "nitrogen": 13.0,
+    "phosphorus": 19.0,
+    "potassium": 0.0,
+    "moisture": 41.0
+  },
+  "sklearn": "1.9.1",
+  "trained": "2026-11-29T12:54:39.874396+00:00",
+  "metrics": {
+    "model": "extra_trees",
+    "features": [
+      "nitrogen",
+      "phosphorus",
+      "potassium",
+      "moisture",
+      "soil_type",
+      "crop"
+    ],
+    "rows": 99,
+    "folds": 5,
+    "candidates": {
+      "random_forest": {
+        "accuracy": 0.96,
+        "accuracy_std": 0.0374,
+        "macro_f1": 0.9099,
+        "accuracy_with_20pct_wrong_soil": 0.96
+      },
+      "extra_trees": {
+        "accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "macro_f1": 1.0,
+        "accuracy_with_20pct_wrong_soil": 0.99
+      }
+    },
+    "soil_noise": 0.15,
+    "smallest_class": 7,
+    "top_features": {
+      "num__phosphorus": 0.3271,
+      "num__nitrogen": 0.296,
+      "num__potassium": 0.1879,
+      "num__moisture": 0.0569,
+      "cat__crop_sugarcane": 0.0136,
+      "cat__crop_millets": 0.0117,
+      "cat__crop_barley": 0.0117,
+      "cat__crop_tobacco": 0.011,
+      "cat__soil_type_black": 0.0107,
+      "cat__crop_ground nuts": 0.0096
+    },
+    "warning": "Small dataset: cross-validated scores have wide error bars."
+  }
+}

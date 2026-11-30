@@ -1,0 +1,58 @@
+{
+  "alluvial": {
+    "found": 51,
+    "kept": 49,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 2,
+    "recognised_soil_type": "alluvial"
+  },
+  "arid": {
+    "found": 284,
+    "kept": 279,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 5,
+    "recognised_soil_type": null
+  },
+  "black": {
+    "found": 255,
+    "kept": 234,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 21,
+    "recognised_soil_type": "black"
+  },
+  "laterite": {
+    "found": 219,
+    "kept": 214,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 5,
+    "recognised_soil_type": "laterite"
+  },
+  "mountain": {
+    "found": 201,
+    "kept": 191,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 10,
+    "recognised_soil_type": null
+  },
+  "red": {
+    "found": 109,
+    "kept": 107,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 2,
+    "recognised_soil_type": "red"
+  },
+  "yellow": {
+    "found": 69,
+    "kept": 65,
+    "unreadable": 0,
+    "too_small": 0,
+    "duplicates": 4,
+    "recognised_soil_type": "yellow"
+  }
+}
