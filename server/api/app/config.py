@@ -20,6 +20,9 @@ UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "uploads"))
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "8"))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
+# Machine-learning package (project_root/ml). Override with ML_DIR if you keep it elsewhere.
+ML_DIR = Path(os.getenv("ML_DIR", str(Path(__file__).resolve().parents[3] / "ml")))
+
 if len(JWT_SECRET) < 32:
     raise RuntimeError(
         "JWT_SECRET is missing or too short. Set a random string of 32+ characters in .env "

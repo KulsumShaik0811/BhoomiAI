@@ -61,3 +61,25 @@ class SoilImageOut(BaseModel):
     width: int
     height: int
     created_at: datetime
+
+
+class RatingOut(BaseModel):
+    key: str  # nitrogen | phosphorus | potassium | organic_matter | ph
+    label: str
+    value: float
+    unit: str
+    level: str  # low | medium | high, or the pH band
+    level_label: str
+    advice: str
+
+
+class AnalysisOut(BaseModel):
+    test_id: int
+    field_name: str | None
+    health_score: int
+    health_label: str
+    ratings: list[RatingOut]
+    actions: list[str]
+    moisture: float
+    organic_carbon: float
+    method: str
