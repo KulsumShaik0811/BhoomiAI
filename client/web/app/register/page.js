@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { useAuth } from "../../context/AuthContext";
+import { useLang } from "../../context/LanguageContext";
 
 export default function RegisterPage() {
   const { register } = useAuth();
+  const { t } = useLang();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
@@ -30,17 +33,20 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-wrap">
+      <div className="auth-lang">
+        <LanguageSwitcher />
+      </div>
       <div className="auth-card">
         <div className="auth-brand">
           <div className="brand-mark" aria-hidden="true">🌱</div>
           <h1>BhoomiAI</h1>
-          <p>Know your soil. Grow with confidence.</p>
+          <p>{t("auth.tagline")}</p>
         </div>
 
         <form className="card" onSubmit={onSubmit}>
-          <h2>Create your account</h2>
+          <h2>{t("auth.createTitle")}</h2>
           <label className="field">
-            <span className="field-label">Name</span>
+            <span className="field-label">{t("auth.name")}</span>
             <input
               className="input"
               value={form.name}
@@ -48,11 +54,11 @@ export default function RegisterPage() {
               required
               minLength={2}
               autoComplete="name"
-              placeholder="Your name"
+              placeholder={t("auth.yourName")}
             />
           </label>
           <label className="field">
-            <span className="field-label">Email</span>
+            <span className="field-label">{t("auth.email")}</span>
             <input
               className="input"
               type="email"
@@ -64,7 +70,7 @@ export default function RegisterPage() {
             />
           </label>
           <label className="field">
-            <span className="field-label">Password</span>
+            <span className="field-label">{t("auth.password")}</span>
             <input
               className="input"
               type="password"
@@ -74,7 +80,7 @@ export default function RegisterPage() {
               minLength={8}
               maxLength={72}
               autoComplete="new-password"
-              placeholder="At least 8 characters"
+              placeholder={t("auth.min8")}
             />
           </label>
           {error && (
@@ -85,16 +91,16 @@ export default function RegisterPage() {
           <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>
             {busy ? (
               <>
-                <span className="spinner" /> Creating…
+                <span className="spinner" /> {t("auth.creating")}
               </>
             ) : (
-              "Create account"
+              t("auth.createBtn")
             )}
           </button>
         </form>
 
         <p className="auth-switch">
-          Already registered? <Link href="/login">Sign in</Link>
+          {t("auth.already")} <Link href="/login">{t("auth.signInLink")}</Link>
         </p>
       </div>
     </div>

@@ -99,9 +99,44 @@ export const authApi = {
   me: () => apiFetch("/auth/me"),
 };
 
+function previewForm(file, lab, fieldName, crop, explain) {
+  const form = new FormData();
+  form.append("file", file);
+  for (const [k, v] of Object.entries(lab)) form.append(k, String(v));
+  if (fieldName) form.append("field_name", fieldName);
+  if (crop) form.append("crop", crop);
+  if (explain) form.append("explain", "true");
+  return form;
+}
+
+// Save a Blob (such as a PDF report) to the user's device.
+export function downloadBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const soilApi = {
   createTest: (body) => apiFetch("/soil/tests", { method: "POST", body: JSON.stringify(body) }),
   listTests: (limit = 20) => apiFetch(`/soil/tests?limit=${limit}`),
+  getAnalysis: (testId) => apiFetch(`/soil/tests/${testId}/analysis`),
+  predict: (testId, crop) =>
+    apiFetch(`/soil/tests/${testId}/predict${crop ? `?crop=${encodeURIComponent(crop)}` : ""}`),
+
+  // Analysis without saving: photo + six lab values in, analysis + recommendations out.
+  // explain: true adds the Grad-CAM heat map (not used by the app screens or the PDF).
+  analyze: (file, lab, { fieldName, crop, explain = false } = {}) =>
+    apiFetch("/soil/analyze", { method: "POST", body: previewForm(file, lab, fieldName, crop, explain) }),
+  // PDF reports, returned as a Blob. One for an unsaved analysis, one for a saved test.
+  reportPdf: (file, lab, { fieldName, crop } = {}) =>
+    apiFetch("/soil/report", { method: "POST", body: previewForm(file, lab, fieldName, crop) }, { as: "blob" }),
+  savedReportPdf: (testId, crop) =>
+    apiFetch(`/soil/tests/${testId}/report${crop ? `?crop=${encodeURIComponent(crop)}` : ""}`, {}, { as: "blob" }),
 
   uploadImage: (file, { fieldName, soilTestId } = {}) => {
     const form = new FormData();

@@ -6,7 +6,7 @@ import { formatDateTime } from "../lib/format";
 import AuthImage from "./AuthImage";
 
 // Recent lab tests and photos. Change refreshKey to reload after saving.
-export default function HistoryList({ refreshKey }) {
+export default function HistoryList({ refreshKey, onSelectTest }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
@@ -84,6 +84,11 @@ export default function HistoryList({ refreshKey }) {
                   <span className="chip tone-brown">🍂 OM {t.organic_matter}%</span>
                   <span className="chip tone-blue">💧 {t.moisture}%</span>
                 </div>
+                {onSelectTest && (
+                  <button type="button" className="btn btn-sm" style={{ marginTop: 10 }} onClick={() => onSelectTest(t.id)}>
+                    📊 View analysis
+                  </button>
+                )}
               </div>
             ))}
           </div>

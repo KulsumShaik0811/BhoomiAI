@@ -1,0 +1,533 @@
+// Interface text in English, Hindi and Kannada.
+// Missing keys fall back to English, so a half-translated screen never shows a blank.
+// Have a native speaker (and an agronomist, for the advice) review the Hindi and Kannada before release.
+
+export const LANGS = [
+  { code: "en", label: "English", locale: "en-IN", speech: "en-IN" },
+  { code: "hi", label: "हिन्दी", locale: "hi-IN", speech: "hi-IN" },
+  { code: "kn", label: "ಕನ್ನಡ", locale: "kn-IN", speech: "kn-IN" },
+];
+
+const en = {
+  "nav.analyze": "Analyze",
+  "nav.history": "History",
+  "nav.logout": "Log out",
+  "lang.label": "Language",
+
+  "auth.tagline": "Know your soil. Grow with confidence.",
+  "auth.welcomeBack": "Welcome back",
+  "auth.email": "Email",
+  "auth.password": "Password",
+  "auth.yourPassword": "Your password",
+  "auth.signIn": "Sign in",
+  "auth.signingIn": "Signing in…",
+  "auth.newHere": "New here?",
+  "auth.createLink": "Create an account",
+  "auth.createTitle": "Create your account",
+  "auth.name": "Name",
+  "auth.yourName": "Your name",
+  "auth.min8": "At least 8 characters",
+  "auth.createBtn": "Create account",
+  "auth.creating": "Creating…",
+  "auth.already": "Already registered?",
+  "auth.signInLink": "Sign in",
+
+  "analyze.hello": "Hello, {name}",
+  "analyze.intro": "Add a soil photo and your lab readings, then tap Analyze.",
+  "analyze.photoTitle": "Soil photo *",
+  "analyze.photoHint": "Take a clear, well-lit photo of the soil, close up and without shadows.",
+  "analyze.labTitle": "Lab values *",
+  "analyze.labHint": "Enter all six readings from your soil test report.",
+  "analyze.analyze": "Analyze",
+  "analyze.analyzing": "Analyzing…",
+  "analyze.addPhoto": "Add a soil photo first.",
+  "analyze.enterAll": "Enter all six lab values.",
+  "analyze.save": "Save to history",
+  "analyze.saving": "Saving…",
+  "analyze.saved": "Saved",
+  "analyze.retryPhoto": "Retry photo",
+  "analyze.savedMsg": "Saved to your history.",
+  "analyze.openHistory": "Open History",
+  "analyze.download": "Download report",
+  "analyze.preparing": "Preparing…",
+  "analyze.listen": "Listen",
+  "analyze.stop": "Stop",
+  "analyze.note": "Nothing is stored until you tap Save. The report includes the crop you selected above.",
+  "analyze.reportFail": "Could not create the report: {err}",
+  "analyze.photoFail": "Lab values were saved, but the photo failed: {err}. Tap Save to retry the photo.",
+  "analyze.noSpeech": "Reading aloud is not supported in this browser.",
+  "analyze.noVoice": "This device has no voice for this language. Install one in the device's speech settings, or choose another language.",
+
+  "photo.take": "Take photo",
+  "photo.choose": "Choose photo",
+  "photo.remove": "Remove photo",
+  "photo.alt": "Selected soil photo",
+  "photo.errType": "Please use a JPEG or PNG photo.",
+  "photo.errSize": "Photo is too large (max {max} MB).",
+  "camera.hint": "Point the camera at the soil, close up and well lit.",
+  "camera.opening": "Opening camera…",
+  "camera.capture": "Capture",
+  "camera.cancel": "Cancel",
+  "camera.denied": "Camera access was blocked. Allow the camera in the browser's address bar, or use Choose photo.",
+  "camera.none": "No camera was found on this device. Use Choose photo instead.",
+  "camera.error": "Could not open the camera. Use Choose photo instead.",
+
+  "lab.field": "Field name (optional)",
+  "lab.fieldPh": "e.g. North plot",
+  "lab.nitrogen": "Nitrogen (N)",
+  "lab.phosphorus": "Phosphorus (P)",
+  "lab.potassium": "Potassium (K)",
+  "lab.ph": "pH",
+  "lab.organic_matter": "Organic matter",
+  "lab.moisture": "Moisture",
+  "lab.range": "{label} must be between {min} and {max}.",
+
+  "n.nitrogen": "nitrogen",
+  "n.phosphorus": "phosphorus",
+  "n.potassium": "potassium",
+
+  "analysis.health": "Soil health: {label}",
+  "analysis.soilTest": "Soil test",
+  "analysis.whatToDo": "What to do",
+  "analysis.disclaimer":
+    "Based on standard soil health card ranges. Exact fertilizer doses depend on your crop. Confirm with your local agriculture office before applying fertilizer.",
+  "health.excellent": "Excellent",
+  "health.good": "Good",
+  "health.fair": "Fair",
+  "health.poor": "Poor",
+  "level.low": "Low",
+  "level.medium": "Medium",
+  "level.high": "High",
+  "level.strongly_acidic": "Strongly acidic",
+  "level.acidic": "Acidic",
+  "level.neutral": "Neutral",
+  "level.alkaline": "Alkaline",
+  "level.strongly_alkaline": "Strongly alkaline",
+
+  "reco.title": "Recommendations",
+  "reco.hint": "Merges your lab values with the soil photo.",
+  "reco.soilFromPhoto": "Soil type from photo: {soil} ({pct})",
+  "reco.notMatched": " — not matched to a known soil type, so it was not used",
+  "reco.noPhoto": "No soil photo was used, so recommendations use the lab values only.",
+  "reco.bestCrops": "Best-suited crops",
+  "reco.fertilizer": "Fertilizer",
+  "reco.whichCrop": "Which crop will you grow?",
+  "reco.selectCrop": "Select a crop…",
+  "reco.notTrained": "The recommendation models are not trained yet.",
+  "reco.stillWorks": "The soil analysis above still works.",
+  "reco.disclaimer":
+    "Machine-learning suggestions trained on public datasets. Confirm with your local agriculture office before applying fertilizer.",
+  "reco.loadError": "Could not load recommendations: {err}",
+  "reco.excess": "{fert} supplies {nutrients}, but your soil test rates this High. The rule-based advice says it is not needed.",
+  "reco.uncovered": "Low nutrients ({nutrients}) are not supplied by {fert}. Follow the \"What to do\" advice for them.",
+
+  "history.title": "History",
+  "history.empty": "Nothing saved yet.",
+  "history.start": "Start a soil check",
+  "history.loadError": "Could not load history: {err}",
+  "history.noPhoto": "No photo saved",
+  "history.noLab": "No lab values saved with this photo.",
+  "history.soilPhoto": "Soil photo",
+  "history.view": "View analysis",
+  "history.hide": "Hide analysis",
+  "history.report": "Report",
+  "history.reportFail": "Could not create the report: {err}",
+
+  "speak.score": "Soil health score {score} out of 100. {label}.",
+  "speak.soil": "Soil type from the photo: {soil}.",
+  "speak.crops": "Best suited crops: {list}.",
+  "speak.fert": "Fertilizer options for {crop}: {list}.",
+  "speak.close": "These are guidelines. Please confirm with your local agriculture office before applying fertilizer.",
+  "unit.kgha": "kilograms per hectare",
+  "unit.percent": "percent",
+
+  "advice.nitrogen.low": "Nitrogen is low. Plan a nitrogen source such as urea in split doses, and add compost or green manure. Legume crops in the rotation also help.",
+  "advice.nitrogen.high": "Nitrogen is high. Skip extra nitrogen fertilizer this season to avoid waste and leaching.",
+  "advice.phosphorus.low": "Phosphorus is low. Apply a phosphorus source such as single super phosphate (SSP) or DAP at sowing, placed near the roots.",
+  "advice.phosphorus.high": "Phosphorus is high. You can skip phosphorus fertilizer for now.",
+  "advice.potassium.low": "Potassium is low. Apply muriate of potash (MOP), and return crop residues to the field where possible.",
+  "advice.potassium.high": "Potassium is high. Potassium fertilizer is not needed now.",
+  "advice.organic_matter.low": "Organic matter is low. Add farmyard manure or compost, grow green manure crops, and keep crop residues in the field.",
+  "advice.organic_matter.high": "Organic matter is good. Keep adding residues and compost to maintain it.",
+  "advice.ph.strongly_acidic": "Soil is strongly acidic. Liming (agricultural lime) is usually needed, and nutrient uptake is poor until pH improves.",
+  "advice.ph.acidic": "Soil is acidic. Consider light liming and organic manure, and choose acid-tolerant crops.",
+  "advice.ph.neutral": "pH is in the ideal range for most crops.",
+  "advice.ph.alkaline": "Soil is alkaline. Add organic matter, and consider gypsum or elemental sulphur if the problem is persistent.",
+  "advice.ph.strongly_alkaline": "Soil is strongly alkaline. Gypsum, organic matter and good drainage are needed. Have the soil checked for salinity or sodicity.",
+  "advice.all_good": "Your soil is in good shape. Maintain it with balanced fertilizer and regular organic matter.",
+};
+
+const hi = {
+  "nav.analyze": "जाँच करें",
+  "nav.history": "इतिहास",
+  "nav.logout": "लॉग आउट",
+  "lang.label": "भाषा",
+
+  "auth.tagline": "अपनी मिट्टी को जानें, भरोसे के साथ उगाएँ।",
+  "auth.welcomeBack": "वापसी पर स्वागत है",
+  "auth.email": "ईमेल",
+  "auth.password": "पासवर्ड",
+  "auth.yourPassword": "आपका पासवर्ड",
+  "auth.signIn": "साइन इन करें",
+  "auth.signingIn": "साइन इन हो रहा है…",
+  "auth.newHere": "नए हैं?",
+  "auth.createLink": "खाता बनाएँ",
+  "auth.createTitle": "अपना खाता बनाएँ",
+  "auth.name": "नाम",
+  "auth.yourName": "आपका नाम",
+  "auth.min8": "कम से कम 8 अक्षर",
+  "auth.createBtn": "खाता बनाएँ",
+  "auth.creating": "बन रहा है…",
+  "auth.already": "पहले से पंजीकृत हैं?",
+  "auth.signInLink": "साइन इन करें",
+
+  "analyze.hello": "नमस्ते, {name}",
+  "analyze.intro": "मिट्टी की फोटो जोड़ें और लैब की रीडिंग भरें, फिर जाँच करें दबाएँ।",
+  "analyze.photoTitle": "मिट्टी की फोटो *",
+  "analyze.photoHint": "मिट्टी की पास से, साफ़ और अच्छी रोशनी वाली फोटो लें, बिना परछाईं के।",
+  "analyze.labTitle": "लैब के मान *",
+  "analyze.labHint": "अपनी मिट्टी जाँच रिपोर्ट की सभी छह रीडिंग भरें।",
+  "analyze.analyze": "जाँच करें",
+  "analyze.analyzing": "जाँच हो रही है…",
+  "analyze.addPhoto": "पहले मिट्टी की फोटो जोड़ें।",
+  "analyze.enterAll": "लैब के सभी छह मान भरें।",
+  "analyze.save": "इतिहास में सहेजें",
+  "analyze.saving": "सहेजा जा रहा है…",
+  "analyze.saved": "सहेजा गया",
+  "analyze.retryPhoto": "फोटो फिर से भेजें",
+  "analyze.savedMsg": "आपके इतिहास में सहेज लिया गया।",
+  "analyze.openHistory": "इतिहास खोलें",
+  "analyze.download": "रिपोर्ट डाउनलोड करें",
+  "analyze.preparing": "तैयार हो रहा है…",
+  "analyze.listen": "सुनें",
+  "analyze.stop": "रोकें",
+  "analyze.note": "सहेजें दबाने तक कुछ भी संग्रहीत नहीं होता। रिपोर्ट में ऊपर चुनी गई फसल शामिल होती है।",
+  "analyze.reportFail": "रिपोर्ट नहीं बन सकी: {err}",
+  "analyze.photoFail": "लैब के मान सहेज लिए गए, लेकिन फोटो नहीं सहेजी जा सकी: {err}। फोटो फिर से भेजने के लिए सहेजें दबाएँ।",
+  "analyze.noSpeech": "यह ब्राउज़र बोलकर पढ़ने की सुविधा नहीं देता।",
+  "analyze.noVoice": "इस डिवाइस में इस भाषा की आवाज़ नहीं है। डिवाइस की स्पीच सेटिंग में इसे जोड़ें, या दूसरी भाषा चुनें।",
+
+  "photo.take": "फोटो लें",
+  "photo.choose": "फोटो चुनें",
+  "photo.remove": "फोटो हटाएँ",
+  "photo.alt": "चुनी गई मिट्टी की फोटो",
+  "photo.errType": "कृपया JPEG या PNG फोटो का उपयोग करें।",
+  "photo.errSize": "फोटो बहुत बड़ी है (अधिकतम {max} MB)।",
+  "camera.hint": "कैमरा मिट्टी के पास ले जाएँ, अच्छी रोशनी में।",
+  "camera.opening": "कैमरा खुल रहा है…",
+  "camera.capture": "फोटो खींचें",
+  "camera.cancel": "रद्द करें",
+  "camera.denied": "कैमरे की अनुमति रोकी गई है। ब्राउज़र के एड्रेस बार में कैमरे की अनुमति दें, या \"फोटो चुनें\" का उपयोग करें।",
+  "camera.none": "इस डिवाइस में कैमरा नहीं मिला। इसके बजाय \"फोटो चुनें\" का उपयोग करें।",
+  "camera.error": "कैमरा नहीं खुल सका। इसके बजाय \"फोटो चुनें\" का उपयोग करें।",
+
+  "lab.field": "खेत का नाम (वैकल्पिक)",
+  "lab.fieldPh": "जैसे उत्तरी खेत",
+  "lab.nitrogen": "नाइट्रोजन (N)",
+  "lab.phosphorus": "फॉस्फोरस (P)",
+  "lab.potassium": "पोटैशियम (K)",
+  "lab.ph": "pH",
+  "lab.organic_matter": "जैविक पदार्थ",
+  "lab.moisture": "नमी",
+  "lab.range": "{label} {min} और {max} के बीच होना चाहिए।",
+
+  "n.nitrogen": "नाइट्रोजन",
+  "n.phosphorus": "फॉस्फोरस",
+  "n.potassium": "पोटैशियम",
+
+  "analysis.health": "मिट्टी का स्वास्थ्य: {label}",
+  "analysis.soilTest": "मिट्टी जाँच",
+  "analysis.whatToDo": "क्या करें",
+  "analysis.disclaimer":
+    "यह सॉइल हेल्थ कार्ड की मानक सीमाओं पर आधारित है। उर्वरक की सही मात्रा आपकी फसल पर निर्भर करती है। उर्वरक डालने से पहले अपने स्थानीय कृषि कार्यालय से पुष्टि करें।",
+  "health.excellent": "उत्कृष्ट",
+  "health.good": "अच्छा",
+  "health.fair": "ठीक-ठाक",
+  "health.poor": "कमज़ोर",
+  "level.low": "कम",
+  "level.medium": "मध्यम",
+  "level.high": "अधिक",
+  "level.strongly_acidic": "बहुत अम्लीय",
+  "level.acidic": "अम्लीय",
+  "level.neutral": "सामान्य",
+  "level.alkaline": "क्षारीय",
+  "level.strongly_alkaline": "बहुत क्षारीय",
+
+  "reco.title": "सुझाव",
+  "reco.hint": "आपके लैब के मान और मिट्टी की फोटो को मिलाकर।",
+  "reco.soilFromPhoto": "फोटो से मिट्टी का प्रकार: {soil} ({pct})",
+  "reco.notMatched": " — किसी ज्ञात मिट्टी प्रकार से मेल नहीं खाया, इसलिए उपयोग नहीं हुआ",
+  "reco.noPhoto": "मिट्टी की फोटो का उपयोग नहीं हुआ, इसलिए सुझाव केवल लैब के मानों पर आधारित हैं।",
+  "reco.bestCrops": "सबसे उपयुक्त फसलें",
+  "reco.fertilizer": "उर्वरक",
+  "reco.whichCrop": "आप कौन सी फसल उगाएँगे?",
+  "reco.selectCrop": "फसल चुनें…",
+  "reco.notTrained": "सुझाव देने वाले मॉडल अभी प्रशिक्षित नहीं हैं।",
+  "reco.stillWorks": "ऊपर की मिट्टी जाँच फिर भी काम करती है।",
+  "reco.disclaimer":
+    "ये सार्वजनिक डेटा पर प्रशिक्षित मशीन-लर्निंग सुझाव हैं। उर्वरक डालने से पहले अपने स्थानीय कृषि कार्यालय से पुष्टि करें।",
+  "reco.loadError": "सुझाव लोड नहीं हो सके: {err}",
+  "reco.excess": "{fert} से {nutrients} मिलता है, लेकिन आपकी मिट्टी जाँच में यह अधिक है। नियम-आधारित सलाह के अनुसार इसकी ज़रूरत नहीं है।",
+  "reco.uncovered": "कम पोषक तत्व ({nutrients}) {fert} से नहीं मिलते। उनके लिए \"क्या करें\" की सलाह मानें।",
+
+  "history.title": "इतिहास",
+  "history.empty": "अभी कुछ सहेजा नहीं गया है।",
+  "history.start": "मिट्टी की जाँच शुरू करें",
+  "history.loadError": "इतिहास लोड नहीं हो सका: {err}",
+  "history.noPhoto": "कोई फोटो सहेजी नहीं गई",
+  "history.noLab": "इस फोटो के साथ लैब के मान नहीं सहेजे गए।",
+  "history.soilPhoto": "मिट्टी की फोटो",
+  "history.view": "जाँच देखें",
+  "history.hide": "जाँच छिपाएँ",
+  "history.report": "रिपोर्ट",
+  "history.reportFail": "रिपोर्ट नहीं बन सकी: {err}",
+
+  "speak.score": "मिट्टी के स्वास्थ्य का स्कोर सौ में से {score} है। {label}।",
+  "speak.soil": "फोटो से मिट्टी का प्रकार: {soil}।",
+  "speak.crops": "सबसे उपयुक्त फसलें: {list}।",
+  "speak.fert": "{crop} के लिए उर्वरक के विकल्प: {list}।",
+  "speak.close": "ये केवल सुझाव हैं। उर्वरक डालने से पहले कृपया अपने स्थानीय कृषि कार्यालय से पुष्टि करें।",
+  "unit.kgha": "किलोग्राम प्रति हेक्टेयर",
+  "unit.percent": "प्रतिशत",
+
+  "advice.nitrogen.low": "नाइट्रोजन कम है। यूरिया जैसे नाइट्रोजन स्रोत को कई बार में बाँटकर डालें, और कंपोस्ट या हरी खाद मिलाएँ। फसल चक्र में दलहनी फसलें भी मदद करती हैं।",
+  "advice.nitrogen.high": "नाइट्रोजन अधिक है। बर्बादी और रिसाव से बचने के लिए इस मौसम में अतिरिक्त नाइट्रोजन उर्वरक न डालें।",
+  "advice.phosphorus.low": "फॉस्फोरस कम है। बुवाई के समय जड़ों के पास सिंगल सुपर फॉस्फेट (SSP) या डीएपी जैसा फॉस्फोरस स्रोत डालें।",
+  "advice.phosphorus.high": "फॉस्फोरस अधिक है। अभी फॉस्फोरस उर्वरक छोड़ सकते हैं।",
+  "advice.potassium.low": "पोटैशियम कम है। म्यूरेट ऑफ पोटाश (MOP) डालें, और संभव हो तो फसल अवशेष खेत में ही लौटाएँ।",
+  "advice.potassium.high": "पोटैशियम अधिक है। अभी पोटैशियम उर्वरक की ज़रूरत नहीं है।",
+  "advice.organic_matter.low": "जैविक पदार्थ कम है। गोबर की खाद या कंपोस्ट डालें, हरी खाद वाली फसलें उगाएँ, और फसल अवशेष खेत में ही रखें।",
+  "advice.organic_matter.high": "जैविक पदार्थ अच्छा है। इसे बनाए रखने के लिए अवशेष और कंपोस्ट डालते रहें।",
+  "advice.ph.strongly_acidic": "मिट्टी बहुत अम्लीय है। आमतौर पर चूना (कृषि चूना) डालना ज़रूरी है, और pH सुधरने तक पौधे पोषक तत्व ठीक से नहीं ले पाते।",
+  "advice.ph.acidic": "मिट्टी अम्लीय है। हल्का चूना और जैविक खाद डालने पर विचार करें, और अम्ल सहने वाली फसलें चुनें।",
+  "advice.ph.neutral": "pH अधिकांश फसलों के लिए आदर्श सीमा में है।",
+  "advice.ph.alkaline": "मिट्टी क्षारीय है। जैविक पदार्थ डालें, और समस्या बनी रहे तो जिप्सम या गंधक डालने पर विचार करें।",
+  "advice.ph.strongly_alkaline": "मिट्टी बहुत क्षारीय है। जिप्सम, जैविक पदार्थ और अच्छी जल निकासी ज़रूरी है। मिट्टी में लवणता या सोडियम की जाँच करवाएँ।",
+  "advice.all_good": "आपकी मिट्टी अच्छी स्थिति में है। संतुलित उर्वरक और नियमित जैविक पदार्थ से इसे बनाए रखें।",
+};
+
+const kn = {
+  "nav.analyze": "ವಿಶ್ಲೇಷಿಸಿ",
+  "nav.history": "ಇತಿಹಾಸ",
+  "nav.logout": "ಲಾಗ್ ಔಟ್",
+  "lang.label": "ಭಾಷೆ",
+
+  "auth.tagline": "ನಿಮ್ಮ ಮಣ್ಣನ್ನು ತಿಳಿಯಿರಿ, ವಿಶ್ವಾಸದಿಂದ ಬೆಳೆಯಿರಿ.",
+  "auth.welcomeBack": "ಮರಳಿ ಸ್ವಾಗತ",
+  "auth.email": "ಇಮೇಲ್",
+  "auth.password": "ಪಾಸ್‌ವರ್ಡ್",
+  "auth.yourPassword": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್",
+  "auth.signIn": "ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "auth.signingIn": "ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ…",
+  "auth.newHere": "ಹೊಸಬರೇ?",
+  "auth.createLink": "ಖಾತೆ ತೆರೆಯಿರಿ",
+  "auth.createTitle": "ನಿಮ್ಮ ಖಾತೆ ತೆರೆಯಿರಿ",
+  "auth.name": "ಹೆಸರು",
+  "auth.yourName": "ನಿಮ್ಮ ಹೆಸರು",
+  "auth.min8": "ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು",
+  "auth.createBtn": "ಖಾತೆ ತೆರೆಯಿರಿ",
+  "auth.creating": "ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
+  "auth.already": "ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಿದ್ದೀರಾ?",
+  "auth.signInLink": "ಸೈನ್ ಇನ್ ಮಾಡಿ",
+
+  "analyze.hello": "ನಮಸ್ಕಾರ, {name}",
+  "analyze.intro": "ಮಣ್ಣಿನ ಫೋಟೋ ಸೇರಿಸಿ ಮತ್ತು ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ, ನಂತರ ವಿಶ್ಲೇಷಿಸಿ ಒತ್ತಿ.",
+  "analyze.photoTitle": "ಮಣ್ಣಿನ ಫೋಟೋ *",
+  "analyze.photoHint": "ಮಣ್ಣಿನ ಹತ್ತಿರದ, ಸ್ಪಷ್ಟ ಮತ್ತು ಚೆನ್ನಾಗಿ ಬೆಳಕಿರುವ ಫೋಟೋ ತೆಗೆಯಿರಿ, ನೆರಳಿಲ್ಲದೆ.",
+  "analyze.labTitle": "ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳು *",
+  "analyze.labHint": "ನಿಮ್ಮ ಮಣ್ಣು ಪರೀಕ್ಷಾ ವರದಿಯ ಎಲ್ಲಾ ಆರು ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.",
+  "analyze.analyze": "ವಿಶ್ಲೇಷಿಸಿ",
+  "analyze.analyzing": "ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…",
+  "analyze.addPhoto": "ಮೊದಲು ಮಣ್ಣಿನ ಫೋಟೋ ಸೇರಿಸಿ.",
+  "analyze.enterAll": "ಎಲ್ಲಾ ಆರು ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.",
+  "analyze.save": "ಇತಿಹಾಸಕ್ಕೆ ಉಳಿಸಿ",
+  "analyze.saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
+  "analyze.saved": "ಉಳಿಸಲಾಗಿದೆ",
+  "analyze.retryPhoto": "ಫೋಟೋ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+  "analyze.savedMsg": "ನಿಮ್ಮ ಇತಿಹಾಸಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ.",
+  "analyze.openHistory": "ಇತಿಹಾಸ ತೆರೆಯಿರಿ",
+  "analyze.download": "ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "analyze.preparing": "ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",
+  "analyze.listen": "ಆಲಿಸಿ",
+  "analyze.stop": "ನಿಲ್ಲಿಸಿ",
+  "analyze.note": "ಉಳಿಸಿ ಒತ್ತುವವರೆಗೆ ಏನನ್ನೂ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ವರದಿಯಲ್ಲಿ ಮೇಲೆ ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆ ಸೇರಿರುತ್ತದೆ.",
+  "analyze.reportFail": "ವರದಿ ರಚಿಸಲು ಆಗಲಿಲ್ಲ: {err}",
+  "analyze.photoFail": "ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಫೋಟೋ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ: {err}. ಫೋಟೋ ಮತ್ತೆ ಕಳುಹಿಸಲು ಉಳಿಸಿ ಒತ್ತಿ.",
+  "analyze.noSpeech": "ಈ ಬ್ರೌಸರ್ ಓದಿ ಹೇಳುವ ಸೌಲಭ್ಯವನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.",
+  "analyze.noVoice": "ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ. ಸಾಧನದ ಸ್ಪೀಚ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಅದನ್ನು ಸೇರಿಸಿ, ಅಥವಾ ಬೇರೆ ಭಾಷೆ ಆರಿಸಿ.",
+
+  "photo.take": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+  "photo.choose": "ಫೋಟೋ ಆರಿಸಿ",
+  "photo.remove": "ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+  "photo.alt": "ಆಯ್ಕೆ ಮಾಡಿದ ಮಣ್ಣಿನ ಫೋಟೋ",
+  "photo.errType": "ದಯವಿಟ್ಟು JPEG ಅಥವಾ PNG ಫೋಟೋ ಬಳಸಿ.",
+  "photo.errSize": "ಫೋಟೋ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ (ಗರಿಷ್ಠ {max} MB).",
+  "camera.hint": "ಕ್ಯಾಮೆರಾವನ್ನು ಮಣ್ಣಿನ ಹತ್ತಿರ, ಚೆನ್ನಾಗಿ ಬೆಳಕಿರುವಲ್ಲಿ ಹಿಡಿಯಿರಿ.",
+  "camera.opening": "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
+  "camera.capture": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+  "camera.cancel": "ರದ್ದುಮಾಡಿ",
+  "camera.denied": "ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶವನ್ನು ತಡೆಯಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನ ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ, ಅಥವಾ \"ಫೋಟೋ ಆರಿಸಿ\" ಬಳಸಿ.",
+  "camera.none": "ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಸಿಗಲಿಲ್ಲ. ಬದಲಿಗೆ \"ಫೋಟೋ ಆರಿಸಿ\" ಬಳಸಿ.",
+  "camera.error": "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಬದಲಿಗೆ \"ಫೋಟೋ ಆರಿಸಿ\" ಬಳಸಿ.",
+
+  "lab.field": "ಹೊಲದ ಹೆಸರು (ಐಚ್ಛಿಕ)",
+  "lab.fieldPh": "ಉದಾ. ಉತ್ತರ ಹೊಲ",
+  "lab.nitrogen": "ಸಾರಜನಕ (N)",
+  "lab.phosphorus": "ರಂಜಕ (P)",
+  "lab.potassium": "ಪೊಟ್ಯಾಶಿಯಂ (K)",
+  "lab.ph": "pH",
+  "lab.organic_matter": "ಸಾವಯವ ಪದಾರ್ಥ",
+  "lab.moisture": "ತೇವಾಂಶ",
+  "lab.range": "{label} {min} ಮತ್ತು {max} ನಡುವೆ ಇರಬೇಕು.",
+
+  "n.nitrogen": "ಸಾರಜನಕ",
+  "n.phosphorus": "ರಂಜಕ",
+  "n.potassium": "ಪೊಟ್ಯಾಶಿಯಂ",
+
+  "analysis.health": "ಮಣ್ಣಿನ ಆರೋಗ್ಯ: {label}",
+  "analysis.soilTest": "ಮಣ್ಣು ಪರೀಕ್ಷೆ",
+  "analysis.whatToDo": "ಏನು ಮಾಡಬೇಕು",
+  "analysis.disclaimer":
+    "ಇದು ಮಣ್ಣು ಆರೋಗ್ಯ ಕಾರ್ಡ್‌ನ ಪ್ರಮಾಣಿತ ಮಿತಿಗಳನ್ನು ಆಧರಿಸಿದೆ. ಗೊಬ್ಬರದ ನಿಖರ ಪ್ರಮಾಣ ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  "health.excellent": "ಅತ್ಯುತ್ತಮ",
+  "health.good": "ಒಳ್ಳೆಯದು",
+  "health.fair": "ಸಾಧಾರಣ",
+  "health.poor": "ದುರ್ಬಲ",
+  "level.low": "ಕಡಿಮೆ",
+  "level.medium": "ಮಧ್ಯಮ",
+  "level.high": "ಹೆಚ್ಚು",
+  "level.strongly_acidic": "ತುಂಬಾ ಆಮ್ಲೀಯ",
+  "level.acidic": "ಆಮ್ಲೀಯ",
+  "level.neutral": "ಸಾಮಾನ್ಯ",
+  "level.alkaline": "ಕ್ಷಾರೀಯ",
+  "level.strongly_alkaline": "ತುಂಬಾ ಕ್ಷಾರೀಯ",
+
+  "reco.title": "ಶಿಫಾರಸುಗಳು",
+  "reco.hint": "ನಿಮ್ಮ ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳು ಮತ್ತು ಮಣ್ಣಿನ ಫೋಟೋವನ್ನು ಸೇರಿಸಿ ನೀಡಲಾಗಿದೆ.",
+  "reco.soilFromPhoto": "ಫೋಟೋದಿಂದ ಮಣ್ಣಿನ ಪ್ರಕಾರ: {soil} ({pct})",
+  "reco.notMatched": " — ತಿಳಿದಿರುವ ಮಣ್ಣಿನ ಪ್ರಕಾರಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಬಳಸಿಲ್ಲ",
+  "reco.noPhoto": "ಮಣ್ಣಿನ ಫೋಟೋ ಬಳಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಶಿಫಾರಸುಗಳು ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ಮಾತ್ರ ಆಧರಿಸಿವೆ.",
+  "reco.bestCrops": "ಹೆಚ್ಚು ಸೂಕ್ತ ಬೆಳೆಗಳು",
+  "reco.fertilizer": "ಗೊಬ್ಬರ",
+  "reco.whichCrop": "ನೀವು ಯಾವ ಬೆಳೆ ಬೆಳೆಯುತ್ತೀರಿ?",
+  "reco.selectCrop": "ಬೆಳೆ ಆರಿಸಿ…",
+  "reco.notTrained": "ಶಿಫಾರಸು ಮಾಡುವ ಮಾದರಿಗಳಿಗೆ ಇನ್ನೂ ತರಬೇತಿ ನೀಡಿಲ್ಲ.",
+  "reco.stillWorks": "ಮೇಲಿನ ಮಣ್ಣಿನ ವಿಶ್ಲೇಷಣೆ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+  "reco.disclaimer":
+    "ಇವು ಸಾರ್ವಜನಿಕ ಡೇಟಾದಲ್ಲಿ ತರಬೇತಿ ಪಡೆದ ಯಂತ್ರ ಕಲಿಕೆಯ ಸಲಹೆಗಳು. ಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  "reco.loadError": "ಶಿಫಾರಸುಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ: {err}",
+  "reco.excess": "{fert} {nutrients} ಒದಗಿಸುತ್ತದೆ, ಆದರೆ ನಿಮ್ಮ ಮಣ್ಣು ಪರೀಕ್ಷೆಯಲ್ಲಿ ಅದು ಹೆಚ್ಚಾಗಿದೆ. ನಿಯಮ ಆಧಾರಿತ ಸಲಹೆಯ ಪ್ರಕಾರ ಅದರ ಅಗತ್ಯವಿಲ್ಲ.",
+  "reco.uncovered": "ಕಡಿಮೆ ಇರುವ ಪೋಷಕಾಂಶಗಳು ({nutrients}) {fert} ನಿಂದ ಸಿಗುವುದಿಲ್ಲ. ಅವುಗಳಿಗೆ \"ಏನು ಮಾಡಬೇಕು\" ಸಲಹೆಯನ್ನು ಅನುಸರಿಸಿ.",
+
+  "history.title": "ಇತಿಹಾಸ",
+  "history.empty": "ಇನ್ನೂ ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ.",
+  "history.start": "ಮಣ್ಣು ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ",
+  "history.loadError": "ಇತಿಹಾಸ ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ: {err}",
+  "history.noPhoto": "ಯಾವುದೇ ಫೋಟೋ ಉಳಿಸಿಲ್ಲ",
+  "history.noLab": "ಈ ಫೋಟೋದೊಂದಿಗೆ ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ಉಳಿಸಿಲ್ಲ.",
+  "history.soilPhoto": "ಮಣ್ಣಿನ ಫೋಟೋ",
+  "history.view": "ವಿಶ್ಲೇಷಣೆ ನೋಡಿ",
+  "history.hide": "ವಿಶ್ಲೇಷಣೆ ಮರೆಮಾಡಿ",
+  "history.report": "ವರದಿ",
+  "history.reportFail": "ವರದಿ ರಚಿಸಲು ಆಗಲಿಲ್ಲ: {err}",
+
+  "speak.score": "ಮಣ್ಣಿನ ಆರೋಗ್ಯದ ಅಂಕ ನೂರರಲ್ಲಿ {score}. {label}.",
+  "speak.soil": "ಫೋಟೋದಿಂದ ಮಣ್ಣಿನ ಪ್ರಕಾರ: {soil}.",
+  "speak.crops": "ಹೆಚ್ಚು ಸೂಕ್ತ ಬೆಳೆಗಳು: {list}.",
+  "speak.fert": "{crop} ಬೆಳೆಗೆ ಗೊಬ್ಬರದ ಆಯ್ಕೆಗಳು: {list}.",
+  "speak.close": "ಇವು ಕೇವಲ ಸಲಹೆಗಳು. ಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  "unit.kgha": "ಪ್ರತಿ ಹೆಕ್ಟೇರ್‌ಗೆ ಕಿಲೋಗ್ರಾಂ",
+  "unit.percent": "ಶೇಕಡಾ",
+
+  "advice.nitrogen.low": "ಸಾರಜನಕ ಕಡಿಮೆ ಇದೆ. ಯೂರಿಯಾದಂತಹ ಸಾರಜನಕ ಮೂಲವನ್ನು ಹಲವು ಕಂತುಗಳಲ್ಲಿ ಹಾಕಿ, ಕಾಂಪೋಸ್ಟ್ ಅಥವಾ ಹಸಿರೆಲೆ ಗೊಬ್ಬರ ಸೇರಿಸಿ. ಬೆಳೆ ಸರದಿಯಲ್ಲಿ ದ್ವಿದಳ ಧಾನ್ಯಗಳು ಸಹ ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+  "advice.nitrogen.high": "ಸಾರಜನಕ ಹೆಚ್ಚಾಗಿದೆ. ವ್ಯರ್ಥ ಮತ್ತು ಸೋರಿಕೆ ತಪ್ಪಿಸಲು ಈ ಹಂಗಾಮಿನಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಸಾರಜನಕ ಗೊಬ್ಬರ ಹಾಕಬೇಡಿ.",
+  "advice.phosphorus.low": "ರಂಜಕ ಕಡಿಮೆ ಇದೆ. ಬಿತ್ತನೆ ಸಮಯದಲ್ಲಿ ಬೇರುಗಳ ಹತ್ತಿರ ಸಿಂಗಲ್ ಸೂಪರ್ ಫಾಸ್ಫೇಟ್ (SSP) ಅಥವಾ ಡಿಎಪಿ ಹಾಕಿ.",
+  "advice.phosphorus.high": "ರಂಜಕ ಹೆಚ್ಚಾಗಿದೆ. ಸದ್ಯಕ್ಕೆ ರಂಜಕ ಗೊಬ್ಬರ ಬಿಟ್ಟುಬಿಡಬಹುದು.",
+  "advice.potassium.low": "ಪೊಟ್ಯಾಶಿಯಂ ಕಡಿಮೆ ಇದೆ. ಮ್ಯೂರಿಯೇಟ್ ಆಫ್ ಪೊಟ್ಯಾಶ್ (MOP) ಹಾಕಿ, ಸಾಧ್ಯವಾದರೆ ಬೆಳೆ ಉಳಿಕೆಗಳನ್ನು ಹೊಲಕ್ಕೆ ಹಿಂತಿರುಗಿಸಿ.",
+  "advice.potassium.high": "ಪೊಟ್ಯಾಶಿಯಂ ಹೆಚ್ಚಾಗಿದೆ. ಈಗ ಪೊಟ್ಯಾಶ್ ಗೊಬ್ಬರ ಬೇಡ.",
+  "advice.organic_matter.low": "ಸಾವಯವ ಪದಾರ್ಥ ಕಡಿಮೆ ಇದೆ. ತಿಪ್ಪೆ ಗೊಬ್ಬರ ಅಥವಾ ಕಾಂಪೋಸ್ಟ್ ಸೇರಿಸಿ, ಹಸಿರೆಲೆ ಗೊಬ್ಬರದ ಬೆಳೆ ಬೆಳೆಸಿ, ಬೆಳೆ ಉಳಿಕೆಗಳನ್ನು ಹೊಲದಲ್ಲೇ ಇರಿಸಿ.",
+  "advice.organic_matter.high": "ಸಾವಯವ ಪದಾರ್ಥ ಚೆನ್ನಾಗಿದೆ. ಅದನ್ನು ಕಾಪಾಡಲು ಉಳಿಕೆಗಳು ಮತ್ತು ಕಾಂಪೋಸ್ಟ್ ಸೇರಿಸುತ್ತಿರಿ.",
+  "advice.ph.strongly_acidic": "ಮಣ್ಣು ತುಂಬಾ ಆಮ್ಲೀಯವಾಗಿದೆ. ಸಾಮಾನ್ಯವಾಗಿ ಸುಣ್ಣ (ಕೃಷಿ ಸುಣ್ಣ) ಹಾಕುವುದು ಅಗತ್ಯ; pH ಸುಧಾರಿಸುವವರೆಗೆ ಪೋಷಕಾಂಶ ಹೀರಿಕೆ ಕಡಿಮೆ ಇರುತ್ತದೆ.",
+  "advice.ph.acidic": "ಮಣ್ಣು ಆಮ್ಲೀಯವಾಗಿದೆ. ಸ್ವಲ್ಪ ಸುಣ್ಣ ಮತ್ತು ಸಾವಯವ ಗೊಬ್ಬರ ಹಾಕುವುದನ್ನು ಪರಿಗಣಿಸಿ, ಆಮ್ಲ ಸಹಿಷ್ಣು ಬೆಳೆಗಳನ್ನು ಆರಿಸಿ.",
+  "advice.ph.neutral": "pH ಹೆಚ್ಚಿನ ಬೆಳೆಗಳಿಗೆ ಸೂಕ್ತ ಮಟ್ಟದಲ್ಲಿದೆ.",
+  "advice.ph.alkaline": "ಮಣ್ಣು ಕ್ಷಾರೀಯವಾಗಿದೆ. ಸಾವಯವ ಪದಾರ್ಥ ಸೇರಿಸಿ; ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ ಜಿಪ್ಸಂ ಅಥವಾ ಗಂಧಕ ಹಾಕುವುದನ್ನು ಪರಿಗಣಿಸಿ.",
+  "advice.ph.strongly_alkaline": "ಮಣ್ಣು ತುಂಬಾ ಕ್ಷಾರೀಯವಾಗಿದೆ. ಜಿಪ್ಸಂ, ಸಾವಯವ ಪದಾರ್ಥ ಮತ್ತು ಉತ್ತಮ ಒಳಚರಂಡಿ ಬೇಕು. ಮಣ್ಣಿನಲ್ಲಿ ಲವಣತೆ ಅಥವಾ ಸೋಡಿಯಂ ಇದೆಯೇ ಎಂದು ಪರೀಕ್ಷಿಸಿ.",
+  "advice.all_good": "ನಿಮ್ಮ ಮಣ್ಣು ಉತ್ತಮ ಸ್ಥಿತಿಯಲ್ಲಿದೆ. ಸಮತೋಲಿತ ಗೊಬ್ಬರ ಮತ್ತು ನಿಯಮಿತ ಸಾವಯವ ಪದಾರ್ಥದಿಂದ ಕಾಪಾಡಿ.",
+};
+
+// Crop and soil names: the model returns English names, so show them in the chosen language.
+const crops = {
+  en: {},
+  hi: {
+    rice: "धान", paddy: "धान", wheat: "गेहूँ", maize: "मक्का", cotton: "कपास", sugarcane: "गन्ना", millets: "बाजरा/मोटे अनाज",
+    pulses: "दालें", "oil seeds": "तिलहन", "ground nuts": "मूँगफली", tobacco: "तंबाकू", barley: "जौ",
+    chickpea: "चना", kidneybeans: "राजमा", pigeonpeas: "अरहर", mothbeans: "मोठ", mungbean: "मूँग", blackgram: "उड़द",
+    lentil: "मसूर", pomegranate: "अनार", banana: "केला", mango: "आम", grapes: "अंगूर", watermelon: "तरबूज़",
+    muskmelon: "खरबूज़ा", apple: "सेब", orange: "संतरा", papaya: "पपीता", coconut: "नारियल", jute: "जूट", coffee: "कॉफ़ी",
+  },
+  kn: {
+    rice: "ಭತ್ತ", paddy: "ಭತ್ತ", wheat: "ಗೋಧಿ", maize: "ಮೆಕ್ಕೆಜೋಳ", cotton: "ಹತ್ತಿ", sugarcane: "ಕಬ್ಬು", millets: "ಸಿರಿಧಾನ್ಯ",
+    pulses: "ಬೇಳೆಕಾಳುಗಳು", "oil seeds": "ಎಣ್ಣೆಕಾಳುಗಳು", "ground nuts": "ಕಡಲೆಕಾಯಿ", tobacco: "ತಂಬಾಕು", barley: "ಬಾರ್ಲಿ",
+    chickpea: "ಕಡಲೆ", kidneybeans: "ರಾಜ್ಮಾ", pigeonpeas: "ತೊಗರಿ", mothbeans: "ಮಡಕೆ ಕಾಳು", mungbean: "ಹೆಸರುಕಾಳು", blackgram: "ಉದ್ದು",
+    lentil: "ಮಸೂರ್ ಬೇಳೆ", pomegranate: "ದಾಳಿಂಬೆ", banana: "ಬಾಳೆಹಣ್ಣು", mango: "ಮಾವು", grapes: "ದ್ರಾಕ್ಷಿ", watermelon: "ಕಲ್ಲಂಗಡಿ",
+    muskmelon: "ಖರ್ಬೂಜ", apple: "ಸೇಬು", orange: "ಕಿತ್ತಳೆ", papaya: "ಪಪ್ಪಾಯಿ", coconut: "ತೆಂಗಿನಕಾಯಿ", jute: "ಸೆಣಬು", coffee: "ಕಾಫಿ",
+  },
+};
+
+const soils = {
+  en: {},
+  hi: { alluvial: "जलोढ़", black: "काली", red: "लाल", laterite: "लेटराइट", arid: "शुष्क", mountain: "पर्वतीय", yellow: "पीली", clay: "चिकनी", sandy: "बलुई", loamy: "दोमट" },
+  kn: { alluvial: "ಮೆಕ್ಕಲು", black: "ಕಪ್ಪು", red: "ಕೆಂಪು", laterite: "ಜಂಬಿಟ್ಟಿಗೆ", arid: "ಒಣ", mountain: "ಪರ್ವತ", yellow: "ಹಳದಿ", clay: "ಜೇಡಿ", sandy: "ಮರಳು", loamy: "ಲೋಮ್" },
+};
+
+const TABLES = { en, hi, kn };
+
+const capitalise = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+// translate(lang, key, vars, fallback): the text, with {name} placeholders filled in.
+export function translate(lang, key, vars, fallback) {
+  let text = TABLES[lang]?.[key] ?? en[key] ?? fallback ?? key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) text = text.split(`{${k}}`).join(String(v));
+  }
+  return text;
+}
+
+export function cropName(lang, name) {
+  if (!name) return name;
+  return crops[lang]?.[name.toLowerCase()] ?? capitalise(name);
+}
+
+export function soilName(lang, name) {
+  if (!name) return name;
+  return soils[lang]?.[name.toLowerCase()] ?? capitalise(name);
+}
+
+export const CROP_OPTIONS = ["Paddy", "Wheat", "Maize", "Cotton", "Sugarcane", "Millets", "Pulses", "Oil seeds", "Ground Nuts", "Tobacco", "Barley"];
+
+// Rule-based analysis from the API, with labels and advice in the chosen language.
+// The API also sends English text, which is the fallback when a key has no translation.
+export function localizeAnalysis(data, t) {
+  const actions = data.action_keys
+    ? data.action_keys.map((k, i) => t(`advice.${k}`, undefined, data.actions[i]))
+    : data.actions;
+  return {
+    ...data,
+    health_label: t(`health.${String(data.health_label).toLowerCase()}`, undefined, data.health_label),
+    ratings: data.ratings.map((r) => ({
+      ...r,
+      label: t(`lab.${r.key}`, undefined, r.label),
+      level_label: t(`level.${r.level}`, undefined, r.level_label),
+    })),
+    actions,
+  };
+}
+
+// Warnings that the ML suggestion disagrees with the rules: the API sends {kind, fertilizer, nutrients, message}.
+export function localizeWarning(w, t) {
+  if (typeof w === "string") return w;
+  const nutrients = (w.nutrients || []).map((n) => t(`n.${n}`, undefined, n)).join(", ");
+  if (w.kind === "excess") return t("reco.excess", { fert: w.fertilizer, nutrients }, w.message);
+  if (w.kind === "uncovered") return t("reco.uncovered", { fert: w.fertilizer, nutrients }, w.message);
+  return w.message;
+}

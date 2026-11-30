@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { useAuth } from "../../context/AuthContext";
+import { useLang } from "../../context/LanguageContext";
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { t } = useLang();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,17 +32,20 @@ export default function LoginPage() {
 
   return (
     <div className="auth-wrap">
+      <div className="auth-lang">
+        <LanguageSwitcher />
+      </div>
       <div className="auth-card">
         <div className="auth-brand">
           <div className="brand-mark" aria-hidden="true">🌱</div>
           <h1>BhoomiAI</h1>
-          <p>Know your soil. Grow with confidence.</p>
+          <p>{t("auth.tagline")}</p>
         </div>
 
         <form className="card" onSubmit={onSubmit}>
-          <h2>Welcome back</h2>
+          <h2>{t("auth.welcomeBack")}</h2>
           <label className="field">
-            <span className="field-label">Email</span>
+            <span className="field-label">{t("auth.email")}</span>
             <input
               className="input"
               type="email"
@@ -51,7 +57,7 @@ export default function LoginPage() {
             />
           </label>
           <label className="field">
-            <span className="field-label">Password</span>
+            <span className="field-label">{t("auth.password")}</span>
             <input
               className="input"
               type="password"
@@ -59,7 +65,7 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              placeholder="Your password"
+              placeholder={t("auth.yourPassword")}
             />
           </label>
           {error && (
@@ -70,16 +76,16 @@ export default function LoginPage() {
           <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>
             {busy ? (
               <>
-                <span className="spinner" /> Signing in…
+                <span className="spinner" /> {t("auth.signingIn")}
               </>
             ) : (
-              "Sign in"
+              t("auth.signIn")
             )}
           </button>
         </form>
 
         <p className="auth-switch">
-          New here? <Link href="/register">Create an account</Link>
+          {t("auth.newHere")} <Link href="/register">{t("auth.createLink")}</Link>
         </p>
       </div>
     </div>
