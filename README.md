@@ -2,8 +2,7 @@
 
 **AI soil analysis and crop advice for farmers, from a phone photo and six lab readings.**
 
-Live demo (frontend): https://bhoomi-ai-liart.vercel.app  
-Built for the Infosys Springboard virtual internship (AI domain).
+Live demo (frontend): https://bhoomi-ai-liart.vercel.app
 
 ## The problem
 
@@ -27,11 +26,30 @@ farmers rarely track how a field changes from one season to the next.
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![Analyze page](docs/screenshots/01-analyze.png) **Analyze**: photo and six lab values | ![Result](docs/screenshots/02-result.png) **Result**: score, ratings, actions, crops and fertilizers |
-| ![Analyzing animation](docs/screenshots/03-analyzing.png) **While analyzing**: animation and farming tips | ![History](docs/screenshots/04-history.png) **History**: saved tests as cards |
-| ![Hindi](docs/screenshots/05-hindi.png) **Hindi** (Kannada works the same way) | ![API docs](docs/screenshots/06-api-docs.png) **Backend API** (FastAPI docs) |
+### 1. Analyze: add a photo and six lab values
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/01-analyze-empty.png" width="240"><br><sub>Start: photo and lab values are required</sub></td><td align="center" width="33%"><img src="docs/screenshots/02-photo-added.png" width="240"><br><sub>Photo added from camera or gallery</sub></td><td align="center" width="33%"><img src="docs/screenshots/03-lab-values.png" width="240"><br><sub>Six readings filled in</sub></td></tr>
+</table>
+
+### 2. While it analyzes, and the result
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/04-analyzing.png" width="240"><br><sub>Animation and farming tips while waiting</sub></td><td align="center" width="33%"><img src="docs/screenshots/05-result-score.png" width="240"><br><sub>Soil health score and a rating for each reading</sub></td><td align="center" width="33%"><img src="docs/screenshots/06-recommendations.png" width="240"><br><sub>Soil type from the photo and best-suited crops</sub></td></tr>
+</table>
+
+### 3. Fertilizer advice with a safety check
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/07-fertilizer-warning.png" width="240"><br><sub>The app warns when an ML suggestion conflicts with the lab ratings</sub></td><td align="center" width="33%"><img src="docs/screenshots/13-pdf-report.png" width="240"><br><sub>Downloadable PDF report</sub></td><td align="center" width="33%"><img src="docs/screenshots/14-api-docs.png" width="240"><br><sub>Backend API (FastAPI docs)</sub></td></tr>
+</table>
+
+### 4. Hindi and Kannada
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/08-hindi-result.png" width="240"><br><sub>Hindi: ratings and what to do</sub></td><td align="center" width="33%"><img src="docs/screenshots/09-hindi-fertilizer.png" width="240"><br><sub>Hindi: fertilizer and warnings</sub></td><td align="center" width="33%"><img src="docs/screenshots/10-kannada.png" width="240"><br><sub>Kannada: recommendations</sub></td></tr>
+</table>
+
+### 5. History
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/11-history.png" width="240"><br><sub>Saved tests as cards with photo and values</sub></td><td align="center" width="33%"><img src="docs/screenshots/12-history-analysis.png" width="240"><br><sub>Open a saved test to see its full analysis</sub></td><td></td></tr>
+</table>
 
 ## How it works
 
