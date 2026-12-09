@@ -22,6 +22,7 @@ export default function AppHeader() {
         <nav className="topnav" aria-label="Main">
           <Link href="/analyze" className={pathname.startsWith("/analyze") ? "active" : ""}>{t("nav.analyze")}</Link>
           <Link href="/history" className={pathname.startsWith("/history") ? "active" : ""}>{t("nav.history")}</Link>
+          <Link href="/trends" className={pathname.startsWith("/trends") ? "active" : ""}>{t("nav.trends")}</Link>
         </nav>
         <div className="topbar-user">
           <LanguageSwitcher />

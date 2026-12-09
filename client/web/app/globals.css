@@ -1297,3 +1297,22 @@ h3 {
   font-size: 30px;
   font-weight: 800;
 }
+
+/* ---------- soil trends ---------- */
+.trend-field { display: grid; gap: 6px; margin: 12px 0 4px; font-weight: 600; }
+.trend-field select { min-height: 48px; }
+.trend-span { margin: 8px 2px 12px; }
+.trend-list { display: grid; gap: 14px; }
+.trend-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px 10px; }
+.trend-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trend-head h3 { margin: 0; font-size: 16px; }
+.trend-change { margin: 2px 0 6px; font-size: 20px; font-weight: 700; }
+.trend-chip { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.trend-improving { background: #e1f1e6; color: #1f5c3a; }
+.trend-declining { background: #fbe3df; color: #9c2a1c; }
+.trend-steady, .trend-notEnough { background: #eceee6; color: #55605a; }
+.trend-svg { width: 100%; height: auto; display: block; }
+.trend-val { font-size: 12px; font-weight: 700; fill: #1f5c3a; }
+.trend-date { font-size: 10px; fill: #66726a; }
+.trend-note { margin: 14px 2px 24px; font-size: 13px; }
+@media (min-width: 720px) { .trend-list { grid-template-columns: 1fr 1fr; } }
