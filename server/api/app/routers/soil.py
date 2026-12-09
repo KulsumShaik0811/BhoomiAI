@@ -28,6 +28,7 @@ from ..services.image_processing import (
 from ..services.ml_predict import get_engine, reload_models
 from ..services.consistency import check as check_consistency
 from ..services.report import build_report_pdf
+from ..services.weather import WeatherError, fetch_climate
 from ..services.soil_analysis import analyse
 
 router = APIRouter(prefix="/soil", tags=["soil"])
@@ -184,6 +185,23 @@ def _preview_inputs(data: bytes, form: dict) -> tuple[SoilTestIn, np.ndarray]:
     return lab, processed
 
 
+def _weather(temperature, humidity, rainfall) -> dict:
+    return {"temperature": temperature, "humidity": humidity, "rainfall": rainfall}
+
+
+@router.get("/weather")
+def local_weather(
+    lat: float = Query(ge=-90, le=90),
+    lon: float = Query(ge=-180, le=180),
+    user: User = Depends(get_current_user),
+):
+    """Recent local weather (temperature, humidity, monthly rainfall) for the crop model. Nothing is stored."""
+    try:
+        return fetch_climate(lat, lon)
+    except WeatherError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc))
+
+
 def _lab_dict(t) -> dict:
     return {
         "nitrogen": t.nitrogen, "phosphorus": t.phosphorus, "potassium": t.potassium,
@@ -237,6 +255,9 @@ def analyze_unsaved(
     moisture: Annotated[float, Form()],
     field_name: Annotated[str | None, Form(max_length=100)] = None,
     crop: Annotated[str | None, Form(max_length=50)] = None,
+    temperature: Annotated[float | None, Form(ge=-10, le=60)] = None,
+    humidity: Annotated[float | None, Form(ge=0, le=100)] = None,
+    rainfall: Annotated[float | None, Form(ge=0, le=6000)] = None,
     explain: Annotated[bool, Form(description="Include the Grad-CAM heat map (off by default)")] = False,
     user: User = Depends(get_current_user),
 ):
@@ -247,7 +268,8 @@ def analyze_unsaved(
              ph=ph, organic_matter=organic_matter, moisture=moisture),
     )
     analysis = analyse(**lab.model_dump(exclude={"field_name"}))
-    prediction = _predict_for(_lab_dict(lab), processed, crop, explain=explain, ratings=analysis["ratings"])
+    prediction = _predict_for(_lab_dict(lab), processed, crop, extras=_weather(temperature, humidity, rainfall),
+                              explain=explain, ratings=analysis["ratings"])
     return {"analysis": {"field_name": lab.field_name, **analysis}, "prediction": prediction}
 
 
@@ -262,6 +284,9 @@ def report_unsaved(
     moisture: Annotated[float, Form()],
     field_name: Annotated[str | None, Form(max_length=100)] = None,
     crop: Annotated[str | None, Form(max_length=50)] = None,
+    temperature: Annotated[float | None, Form(ge=-10, le=60)] = None,
+    humidity: Annotated[float | None, Form(ge=0, le=100)] = None,
+    rainfall: Annotated[float | None, Form(ge=0, le=6000)] = None,
     user: User = Depends(get_current_user),
 ):
     """PDF report for an analysis that has not been saved."""
@@ -271,7 +296,8 @@ def report_unsaved(
              ph=ph, organic_matter=organic_matter, moisture=moisture),
     )
     analysis = analyse(**lab.model_dump(exclude={"field_name"}))
-    prediction = _predict_for(_lab_dict(lab), processed, crop, explain=False, ratings=analysis["ratings"])
+    prediction = _predict_for(_lab_dict(lab), processed, crop, extras=_weather(temperature, humidity, rainfall),
+                              explain=False, ratings=analysis["ratings"])
     pdf = build_report_pdf(
         analysis=analysis, lab=_lab_dict(lab), prediction=prediction, photo_jpeg=_jpeg(processed),
         field_name=lab.field_name, user_name=user.name, crop=crop,

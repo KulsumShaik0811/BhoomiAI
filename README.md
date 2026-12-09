@@ -28,7 +28,8 @@ farmers rarely track how a field changes from one season to the next.
 
 ### 1. Analyze: add a photo and six lab values
 <table>
-<tr><td align="center" width="33%"><img src="docs/screenshots/01-analyze-empty.png" width="240"><br><sub>Start: photo and lab values are required</sub></td><td align="center" width="33%"><img src="docs/screenshots/02-photo-added.png" width="240"><br><sub>Photo added from camera or gallery</sub></td><td align="center" width="33%"><img src="docs/screenshots/03-lab-values.png" width="240"><br><sub>Six readings filled in</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/01-analyze-empty.png" width="240"><br><sub>Start: photo and lab values are required</sub></td><td align="center" width="33%"><img src="docs/screenshots/01b-lab-form-empty.png" width="240"><br><sub>Lab value fields, one per reading</sub></td><td align="center" width="33%"><img src="docs/screenshots/02-photo-added.png" width="240"><br><sub>Photo added from camera or gallery</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/03-lab-values.png" width="240"><br><sub>Six readings filled in</sub></td><td></td><td></td></tr>
 </table>
 
 ### 2. While it analyzes, and the result
@@ -82,7 +83,7 @@ farmers rarely track how a field changes from one season to the next.
 |---|---|
 | Soil health score and advice | Rule-based, using Soil Health Card ranges (`server/api/app/services/soil_analysis.py`) |
 | Soil type from a photo | EfficientNet-B0 CNN, with a colour and texture random forest as fallback when torch is missing |
-| Crop and fertilizer suggestions | Random forest models, merged with the photo's soil type |
+| Crop and fertilizer suggestions | Random forest models, merged with the photo's soil type. Crop advice also uses local weather (optional, from the user's location, not stored) |
 | Safety check | If an ML fertilizer suggestion contradicts the rule ratings (for example DAP when phosphorus is High), the app shows a warning. The rules win |
 | History | Save an analysis to see it later as a card with the photo and values |
 | Report | PDF download (English) |
@@ -149,7 +150,7 @@ Read this before showing the numbers to anyone.
 | Model | Data | Held-out result | What it means |
 |---|---|---|---|
 | Soil type from photo (CNN) | 7 classes, about 1,190 photos (Alluvial 52, Arid 284, Black 255, Laterite 219, Mountain 201, Red 109, Yellow 69) | accuracy **0.883** (colour/texture baseline 0.820) | Real, but classes are uneven and Alluvial and Yellow have few photos. Phone photos in different light will do worse |
-| Crop (random forest) | Public crop dataset, N, P, K, pH only | accuracy **0.757**, **0.625** with 10% noise added to inputs | Public data is easy to separate and partly synthetic, so this does not prove field accuracy |
+| Crop (random forest) | Public crop dataset (2,200 rows, 22 crops): N, P, K, pH plus temperature, humidity and rainfall | accuracy **0.989**, **0.898** with 10% noise added to inputs (N, P, K, pH only: 0.757 and 0.625) | The jump comes from the weather inputs, which the app fills from the user's location. The public data is easy to separate, so this does not prove field accuracy |
 | Fertilizer (random forest) | 99 rows | 1.000 | **Not trustworthy.** Too few rows. The app cross-checks it against the rules |
 | Dose model | AgriNet | skipped | Not enough reliable data |
 

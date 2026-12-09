@@ -31,6 +31,7 @@ def main():
         run(env, "scripts/prepare_data.py")
         run(env, "scripts/prepare_images.py")
         run(env, "scripts/train_crop.py", "--fast")
+        run(env, "scripts/train_crop.py", "--fast", "--features", "full")  # with weather columns
         run(env, "scripts/train_fertilizer.py")
         run(env, "scripts/train_dose.py")
         run(env, "scripts/train_soil_baseline.py")
@@ -58,6 +59,14 @@ def main():
         assert out["crops"]["available"] and out["crops"]["used_photo"]
         assert out["fertilizer"]["available"] and out["fertilizer"]["used_photo"]
         assert out["dose"]["available"]
+        weather = dict(temperature=27.0, humidity=75.0, rainfall=110.0)
+        with_w = eng.predict_all(lab, image_bgr=img, crop=None, extras=weather)
+        without_w = eng.predict_all(lab, image_bgr=img, crop=None)
+        assert with_w["crops"]["available"] and without_w["crops"]["available"]
+        print("  crops with weather   :", with_w["crops"].get("assumed"), with_w["crops"]["top"][:2])
+        print("  crops without weather:", without_w["crops"].get("assumed"), without_w["crops"]["top"][:2])
+        assert not with_w["crops"].get("assumed")
+        assert {"temperature", "humidity", "rainfall"} <= set(without_w["crops"].get("assumed") or [])
         no_img = eng.predict_all(lab, image_bgr=None, crop=None)
         assert no_img["crops"]["available"] and not no_img["fertilizer"]["available"]
         print("\nSMOKE TEST PASSED")

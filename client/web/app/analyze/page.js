@@ -8,6 +8,7 @@ import AppHeader from "../../components/AppHeader";
 import InstallButton from "../../components/InstallButton";
 import LabValuesForm, { EMPTY_LAB_VALUES, readLabValues } from "../../components/LabValuesForm";
 import PhotoCapture from "../../components/PhotoCapture";
+import WeatherCard from "../../components/WeatherCard";
 import { RecommendationView } from "../../components/RecommendationCard";
 import ProtectedRoute from "../../components/ProtectedRoute";
 import { useAuth } from "../../context/AuthContext";
@@ -21,6 +22,7 @@ function AnalyzeContent() {
   const [file, setFile] = useState(null);
   const [values, setValues] = useState(EMPTY_LAB_VALUES);
   const [fieldName, setFieldName] = useState("");
+  const [weather, setWeather] = useState(null); // optional { temperature, humidity, rainfall } for the crop model
   const [photoKey, setPhotoKey] = useState(0); // changing this clears the photo picker
 
   // result = { analysis, prediction, snapshot: { file, lab, fieldName } }: what was analysed, frozen at that moment
@@ -72,9 +74,9 @@ function AnalyzeContent() {
     setAnalyzing(true);
     const id = requestId.current;
     try {
-      const out = await soilApi.analyze(file, lab.body, { fieldName: name, explain: false }); // heat map is only in the PDF
+      const out = await soilApi.analyze(file, lab.body, { fieldName: name, explain: false, weather });
       if (id !== requestId.current) return;
-      setResult({ analysis: out.analysis, prediction: out.prediction, snapshot: { file, lab: lab.body, fieldName: name } });
+      setResult({ analysis: out.analysis, prediction: out.prediction, snapshot: { file, lab: lab.body, fieldName: name, weather } });
       setTimeout(() => document.getElementById("analysis")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } catch (err) {
       if (id === requestId.current) setError(err.message);
@@ -95,6 +97,7 @@ function AnalyzeContent() {
         fieldName: snapshot.fieldName,
         crop: next,
         explain: false,
+        weather: snapshot.weather,
       });
       if (id !== requestId.current) return;
       setResult((r) => (r ? { ...r, prediction: out.prediction } : r));
@@ -138,7 +141,7 @@ function AnalyzeContent() {
     setDownloading(true);
     try {
       const { snapshot } = result;
-      const blob = await soilApi.reportPdf(snapshot.file, snapshot.lab, { fieldName: snapshot.fieldName, crop });
+      const blob = await soilApi.reportPdf(snapshot.file, snapshot.lab, { fieldName: snapshot.fieldName, crop, weather: snapshot.weather });
       downloadBlob(blob, "bhoomiai-soil-report.pdf");
     } catch (err) {
       setError(t("analyze.reportFail", { err: err.message }));
@@ -209,6 +212,14 @@ function AnalyzeContent() {
             }}
           />
         </section>
+
+        <WeatherCard
+          weather={weather}
+          onChange={(w) => {
+            setWeather(w);
+            clearResult();
+          }}
+        />
 
         <div className="savebar">
           {error && (

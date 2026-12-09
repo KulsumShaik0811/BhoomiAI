@@ -99,13 +99,14 @@ export const authApi = {
   me: () => apiFetch("/auth/me"),
 };
 
-function previewForm(file, lab, fieldName, crop, explain) {
+function previewForm(file, lab, fieldName, crop, explain, weather) {
   const form = new FormData();
   form.append("file", file);
   for (const [k, v] of Object.entries(lab)) form.append(k, String(v));
   if (fieldName) form.append("field_name", fieldName);
   if (crop) form.append("crop", crop);
   if (explain) form.append("explain", "true");
+  if (weather) for (const k of ["temperature", "humidity", "rainfall"]) if (weather[k] != null) form.append(k, String(weather[k]));
   return form;
 }
 
@@ -130,11 +131,13 @@ export const soilApi = {
 
   // Analysis without saving: photo + six lab values in, analysis + recommendations out.
   // explain: true adds the Grad-CAM heat map (not used by the app screens or the PDF).
-  analyze: (file, lab, { fieldName, crop, explain = false } = {}) =>
-    apiFetch("/soil/analyze", { method: "POST", body: previewForm(file, lab, fieldName, crop, explain) }),
+  analyze: (file, lab, { fieldName, crop, explain = false, weather } = {}) =>
+    apiFetch("/soil/analyze", { method: "POST", body: previewForm(file, lab, fieldName, crop, explain, weather) }),
+  // Recent local weather for the crop model: { temperature, humidity, rainfall }. Coordinates are not stored.
+  weather: (lat, lon) => apiFetch(`/soil/weather?lat=${lat}&lon=${lon}`),
   // PDF reports, returned as a Blob. One for an unsaved analysis, one for a saved test.
-  reportPdf: (file, lab, { fieldName, crop } = {}) =>
-    apiFetch("/soil/report", { method: "POST", body: previewForm(file, lab, fieldName, crop) }, { as: "blob" }),
+  reportPdf: (file, lab, { fieldName, crop, weather } = {}) =>
+    apiFetch("/soil/report", { method: "POST", body: previewForm(file, lab, fieldName, crop, false, weather) }, { as: "blob" }),
   savedReportPdf: (testId, crop) =>
     apiFetch(`/soil/tests/${testId}/report${crop ? `?crop=${encodeURIComponent(crop)}` : ""}`, {}, { as: "blob" }),
 

@@ -4,7 +4,10 @@
     "nitrogen",
     "phosphorus",
     "potassium",
-    "ph"
+    "ph",
+    "temperature",
+    "humidity",
+    "rainfall"
   ],
   "classes": [
     "apple",
@@ -55,48 +58,57 @@
     "nitrogen": 37.0,
     "phosphorus": 51.0,
     "potassium": 32.0,
-    "ph": 6.42504527
+    "ph": 6.42504527,
+    "temperature": 25.5986932,
+    "humidity": 80.473145665,
+    "rainfall": 94.86762427
   },
   "sklearn": "1.9.1",
-  "trained": "2026-11-29T12:54:32.072643+00:00",
+  "trained": "2026-12-09T01:12:29.194998+00:00",
   "metrics": {
     "model": "random_forest",
     "features": [
       "nitrogen",
       "phosphorus",
       "potassium",
-      "ph"
+      "ph",
+      "temperature",
+      "humidity",
+      "rainfall"
     ],
     "rows": 2200,
     "cv": {
       "random_forest": {
-        "mean": 0.8034,
-        "std": 0.0196
+        "mean": 0.996,
+        "std": 0.0039
       },
       "extra_trees": {
-        "mean": 0.7943,
-        "std": 0.0109
+        "mean": 0.9938,
+        "std": 0.0021
       },
       "hist_gradient_boosting": {
-        "mean": 0.7858,
-        "std": 0.0075
+        "mean": 0.9881,
+        "std": 0.0045
       }
     },
-    "test_accuracy": 0.7568,
-    "test_macro_f1": 0.754,
+    "test_accuracy": 0.9886,
+    "test_macro_f1": 0.9885,
     "majority_class_accuracy": 0.0455,
-    "accuracy_with_10pct_noise": 0.625,
+    "accuracy_with_10pct_noise": 0.8977,
     "top_features": {
-      "potassium": 0.3203,
-      "phosphorus": 0.2597,
-      "nitrogen": 0.2112,
-      "ph": 0.2088
+      "rainfall": 0.2234,
+      "humidity": 0.2115,
+      "potassium": 0.1786,
+      "phosphorus": 0.1512,
+      "nitrogen": 0.1069,
+      "temperature": 0.0747,
+      "ph": 0.0537
     },
     "per_class": {
       "apple": {
-        "precision": 0.47368421052631576,
-        "recall": 0.45,
-        "f1-score": 0.46153846153846156,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "banana": {
@@ -106,9 +118,9 @@
         "support": 20.0
       },
       "blackgram": {
-        "precision": 0.6666666666666666,
-        "recall": 0.7,
-        "f1-score": 0.6829268292682927,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1-score": 0.9743589743589743,
         "support": 20.0
       },
       "chickpea": {
@@ -118,9 +130,9 @@
         "support": 20.0
       },
       "coconut": {
-        "precision": 0.75,
-        "recall": 0.75,
-        "f1-score": 0.75,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "coffee": {
@@ -136,27 +148,27 @@
         "support": 20.0
       },
       "grapes": {
-        "precision": 0.47619047619047616,
-        "recall": 0.5,
-        "f1-score": 0.4878048780487805,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "jute": {
-        "precision": 0.56,
-        "recall": 0.7,
-        "f1-score": 0.6222222222222222,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
         "support": 20.0
       },
       "kidneybeans": {
-        "precision": 0.85,
-        "recall": 0.85,
-        "f1-score": 0.85,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "lentil": {
-        "precision": 0.4375,
-        "recall": 0.35,
-        "f1-score": 0.3888888888888889,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "maize": {
@@ -166,27 +178,27 @@
         "support": 20.0
       },
       "mango": {
-        "precision": 0.7222222222222222,
-        "recall": 0.65,
-        "f1-score": 0.6842105263157895,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "mothbeans": {
-        "precision": 0.85,
-        "recall": 0.85,
-        "f1-score": 0.85,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "mungbean": {
-        "precision": 0.8636363636363636,
-        "recall": 0.95,
-        "f1-score": 0.9047619047619048,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "muskmelon": {
-        "precision": 0.4117647058823529,
-        "recall": 0.35,
-        "f1-score": 0.3783783783783784,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "orange": {
@@ -196,9 +208,9 @@
         "support": 20.0
       },
       "paddy": {
-        "precision": 0.6,
-        "recall": 0.45,
-        "f1-score": 0.5142857142857142,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
         "support": 20.0
       },
       "papaya": {
@@ -208,9 +220,9 @@
         "support": 20.0
       },
       "pigeonpeas": {
-        "precision": 0.5454545454545454,
-        "recall": 0.6,
-        "f1-score": 0.5714285714285714,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
       "pomegranate": {
@@ -220,22 +232,22 @@
         "support": 20.0
       },
       "watermelon": {
-        "precision": 0.43478260869565216,
-        "recall": 0.5,
-        "f1-score": 0.46511627906976744,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
         "support": 20.0
       },
-      "accuracy": 0.7568181818181818,
+      "accuracy": 0.9886363636363636,
       "macro avg": {
-        "precision": 0.7542855796207067,
-        "recall": 0.7568181818181817,
-        "f1-score": 0.7539623822865607,
+        "precision": 0.9902597402597402,
+        "recall": 0.9886363636363636,
+        "f1-score": 0.9885431149289243,
         "support": 440.0
       },
       "weighted avg": {
-        "precision": 0.7542855796207067,
-        "recall": 0.7568181818181818,
-        "f1-score": 0.7539623822865607,
+        "precision": 0.9902597402597403,
+        "recall": 0.9886363636363636,
+        "f1-score": 0.9885431149289242,
         "support": 440.0
       }
     }
