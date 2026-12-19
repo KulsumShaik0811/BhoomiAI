@@ -1,0 +1,236 @@
+{
+  "photos": 1139,
+  "per_class": {
+    "alluvial": 49,
+    "arid": 279,
+    "black": 234,
+    "laterite": 214,
+    "mountain": 191,
+    "red": 107,
+    "yellow": 65
+  },
+  "duplicates": {
+    "photos": 1139,
+    "groups": 1116,
+    "groups_with_copies": 22,
+    "photos_in_copy_groups": 45,
+    "largest_group": 3,
+    "cross_class_pairs": 1,
+    "cross_class_examples": [
+      [
+        "C:\\Users\\moham\\BhoomiAI\\ml\\data\\images_clean\\alluvial\\e1ef651697c0.jpg",
+        "C:\\Users\\moham\\BhoomiAI\\ml\\data\\images_clean\\laterite\\c4da4bb82675.jpg"
+      ]
+    ]
+  },
+  "folds": 5,
+  "results": {
+    "colour_texture_rf": {
+      "accuracy": 0.806,
+      "ci95": [
+        0.782,
+        0.8279
+      ],
+      "macro_f1": 0.7841,
+      "balanced_accuracy": 0.7874,
+      "recall_per_class": {
+        "alluvial": 0.388,
+        "arid": 0.656,
+        "black": 0.944,
+        "laterite": 0.846,
+        "mountain": 0.796,
+        "red": 0.944,
+        "yellow": 0.938
+      },
+      "fold_accuracy_std": 0.0056
+    },
+    "efficientnet_b0_lr": {
+      "accuracy": 0.8832,
+      "ci95": [
+        0.8633,
+        0.9006
+      ],
+      "macro_f1": 0.8323,
+      "balanced_accuracy": 0.8325,
+      "recall_per_class": {
+        "alluvial": 0.51,
+        "arid": 0.882,
+        "black": 0.97,
+        "laterite": 0.85,
+        "mountain": 0.942,
+        "red": 0.888,
+        "yellow": 0.785
+      },
+      "fold_accuracy_std": 0.0189
+    },
+    "resnet50_lr": {
+      "accuracy": 0.8876,
+      "ci95": [
+        0.868,
+        0.9047
+      ],
+      "macro_f1": 0.8397,
+      "balanced_accuracy": 0.8376,
+      "recall_per_class": {
+        "alluvial": 0.551,
+        "arid": 0.882,
+        "black": 0.974,
+        "laterite": 0.864,
+        "mountain": 0.953,
+        "red": 0.869,
+        "yellow": 0.769
+      },
+      "fold_accuracy_std": 0.0191
+    },
+    "mobilenet_v3_large_lr": {
+      "accuracy": 0.878,
+      "ci95": [
+        0.8577,
+        0.8957
+      ],
+      "macro_f1": 0.8301,
+      "balanced_accuracy": 0.8348,
+      "recall_per_class": {
+        "alluvial": 0.571,
+        "arid": 0.889,
+        "black": 0.966,
+        "laterite": 0.813,
+        "mountain": 0.932,
+        "red": 0.888,
+        "yellow": 0.785
+      },
+      "fold_accuracy_std": 0.0161
+    },
+    "all_embeddings_lr": {
+      "accuracy": 0.9034,
+      "ci95": [
+        0.8849,
+        0.9192
+      ],
+      "macro_f1": 0.8612,
+      "balanced_accuracy": 0.8577,
+      "recall_per_class": {
+        "alluvial": 0.571,
+        "arid": 0.9,
+        "black": 0.979,
+        "laterite": 0.883,
+        "mountain": 0.958,
+        "red": 0.897,
+        "yellow": 0.815
+      },
+      "fold_accuracy_std": 0.0069
+    },
+    "all_embeddings+colour_lr": {
+      "accuracy": 0.9104,
+      "ci95": [
+        0.8925,
+        0.9257
+      ],
+      "macro_f1": 0.8672,
+      "balanced_accuracy": 0.8603,
+      "recall_per_class": {
+        "alluvial": 0.551,
+        "arid": 0.907,
+        "black": 0.987,
+        "laterite": 0.907,
+        "mountain": 0.958,
+        "red": 0.897,
+        "yellow": 0.815
+      },
+      "fold_accuracy_std": 0.0061
+    },
+    "vote_top2": {
+      "accuracy": 0.899,
+      "ci95": [
+        0.8802,
+        0.9152
+      ],
+      "macro_f1": 0.8529,
+      "balanced_accuracy": 0.8484,
+      "recall_per_class": {
+        "alluvial": 0.51,
+        "arid": 0.896,
+        "black": 0.983,
+        "laterite": 0.883,
+        "mountain": 0.948,
+        "red": 0.888,
+        "yellow": 0.831
+      },
+      "members": [
+        "resnet50_lr",
+        "efficientnet_b0_lr"
+      ]
+    },
+    "vote_top3": {
+      "accuracy": 0.9034,
+      "ci95": [
+        0.8849,
+        0.9192
+      ],
+      "macro_f1": 0.8589,
+      "balanced_accuracy": 0.8521,
+      "recall_per_class": {
+        "alluvial": 0.531,
+        "arid": 0.907,
+        "black": 0.983,
+        "laterite": 0.883,
+        "mountain": 0.958,
+        "red": 0.888,
+        "yellow": 0.815
+      },
+      "members": [
+        "resnet50_lr",
+        "efficientnet_b0_lr",
+        "mobilenet_v3_large_lr"
+      ]
+    },
+    "vote_all_embeddings": {
+      "accuracy": 0.9034,
+      "ci95": [
+        0.8849,
+        0.9192
+      ],
+      "macro_f1": 0.8589,
+      "balanced_accuracy": 0.8521,
+      "recall_per_class": {
+        "alluvial": 0.531,
+        "arid": 0.907,
+        "black": 0.983,
+        "laterite": 0.883,
+        "mountain": 0.958,
+        "red": 0.888,
+        "yellow": 0.815
+      },
+      "members": [
+        "efficientnet_b0_lr",
+        "resnet50_lr",
+        "mobilenet_v3_large_lr"
+      ]
+    },
+    "vote_all+colour": {
+      "accuracy": 0.9166,
+      "ci95": [
+        0.8991,
+        0.9313
+      ],
+      "macro_f1": 0.8794,
+      "balanced_accuracy": 0.8738,
+      "recall_per_class": {
+        "alluvial": 0.571,
+        "arid": 0.907,
+        "black": 0.991,
+        "laterite": 0.902,
+        "mountain": 0.958,
+        "red": 0.925,
+        "yellow": 0.862
+      },
+      "members": [
+        "efficientnet_b0_lr",
+        "resnet50_lr",
+        "mobilenet_v3_large_lr",
+        "colour_texture_rf"
+      ]
+    }
+  },
+  "reference": "Fine-tuned efficientnet_b0 from train_soil_cnn.py: test accuracy 0.883 on about 171 photos (95% interval 0.826 to 0.923), a single split, so only roughly comparable."
+}

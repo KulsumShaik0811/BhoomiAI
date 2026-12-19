@@ -28,3 +28,5 @@ Thumbs.db
 # Runtime uploaded images
 server/api/uploads/
 !.env.local.example
+
+ml/data/embeddings/

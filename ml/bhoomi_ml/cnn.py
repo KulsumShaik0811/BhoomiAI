@@ -5,7 +5,7 @@ from __future__ import annotations
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
-ARCHS = ("efficientnet_b0", "resnet50", "resnet18")
+ARCHS = ("efficientnet_b0", "resnet50", "resnet18", "convnext_tiny", "efficientnet_v2_s", "mobilenet_v3_large")
 
 
 def build_cnn(arch: str, n_classes: int, pretrained: bool = False):
@@ -27,6 +27,21 @@ def build_cnn(arch: str, n_classes: int, pretrained: bool = False):
         m = models.resnet18(weights=w)
         m.fc = nn.Linear(m.fc.in_features, n_classes)
         head = m.fc
+    elif arch == "convnext_tiny":
+        w = models.ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None
+        m = models.convnext_tiny(weights=w)
+        m.classifier[2] = nn.Linear(m.classifier[2].in_features, n_classes)
+        head = m.classifier
+    elif arch == "efficientnet_v2_s":
+        w = models.EfficientNet_V2_S_Weights.DEFAULT if pretrained else None
+        m = models.efficientnet_v2_s(weights=w)
+        m.classifier[1] = nn.Linear(m.classifier[1].in_features, n_classes)
+        head = m.classifier
+    elif arch == "mobilenet_v3_large":
+        w = models.MobileNet_V3_Large_Weights.DEFAULT if pretrained else None
+        m = models.mobilenet_v3_large(weights=w)
+        m.classifier[3] = nn.Linear(m.classifier[3].in_features, n_classes)
+        head = m.classifier
     else:
         raise ValueError(f"Unknown architecture {arch!r}; choose one of {ARCHS}")
     return m, head

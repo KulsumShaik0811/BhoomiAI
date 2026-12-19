@@ -32,6 +32,8 @@ class Engine:
         self._cache: dict[str, object] = {}
         self._cnn = None
         self._cnn_tried = False
+        self._ensemble = None
+        self._ensemble_tried = False
 
     # ---------- loading ----------
     def bundle(self, name: str):
@@ -43,12 +45,14 @@ class Engine:
     def reload(self) -> None:
         self._cache.clear()
         self._cnn, self._cnn_tried = None, False
+        self._ensemble, self._ensemble_tried = None, False
 
     def status(self) -> dict:
         return {
             "crop": self.bundle("crop") is not None,
             "fertilizer": self.bundle("fertilizer") is not None,
             "dose": self.bundle("dose") is not None,
+            "soil_ensemble": self.bundle("soil_ensemble") is not None,
             "soil_cnn": (MODELS_DIR / "soil_cnn.pt").is_file(),
             "soil_baseline": self.bundle("soil_baseline") is not None,
         }
@@ -94,8 +98,31 @@ class Engine:
             self._cnn = None
         return self._cnn
 
+    def _load_ensemble(self):
+        if self._ensemble_tried:
+            return self._ensemble
+        self._ensemble_tried = True
+        b = self.bundle("soil_ensemble")
+        if b is None:
+            return None
+        try:
+            import torch  # noqa: F401  (the networks need it; without it we fall back)
+            from .ensemble import SoilEnsemble
+
+            self._ensemble = SoilEnsemble(b)
+        except Exception:
+            self._ensemble = None
+        return self._ensemble
+
     def soil_from_image(self, image_bgr: np.ndarray) -> tuple[dict | None, str]:
         """Return ({class: probability}, source) or (None, reason). Class names are as trained."""
+        ens = self._load_ensemble()
+        if ens is not None:
+            try:
+                return ens.predict(image_bgr), "ensemble"
+            except Exception:  # e.g. network weights not downloadable: use the next model down
+                self._ensemble = None
+
         cnn = self._load_cnn()
         if cnn is not None:
             import torch
