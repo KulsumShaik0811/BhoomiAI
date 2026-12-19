@@ -45,6 +45,14 @@ class SoilTestIn(BaseModel):
     moisture: float = Field(ge=0, le=100, description="Percent")
 
 
+class FertilizerPlanIn(SoilTestIn):
+    crop: str = Field(min_length=2, max_length=50)
+    area_acres: float = Field(default=1.0, gt=0, le=1000)
+    urea_price: float | None = Field(default=None, ge=0, le=1000, description="Rupees per kg")
+    dap_price: float | None = Field(default=None, ge=0, le=1000, description="Rupees per kg")
+    mop_price: float | None = Field(default=None, ge=0, le=1000, description="Rupees per kg")
+
+
 class SoilTestOut(SoilTestIn):
     model_config = ConfigDict(from_attributes=True)
 

@@ -123,6 +123,8 @@ export function downloadBlob(blob, fileName) {
 }
 
 export const soilApi = {
+  // Kg, bags and cost of urea, DAP and MOP for a crop. Body: the six lab values, crop, area_acres, optional *_price.
+  fertilizerPlan: (body) => apiFetch("/soil/fertilizer-plan", { method: "POST", body: JSON.stringify(body) }),
   createTest: (body) => apiFetch("/soil/tests", { method: "POST", body: JSON.stringify(body) }),
   listTests: (limit = 20) => apiFetch(`/soil/tests?limit=${limit}`),
   getAnalysis: (testId) => apiFetch(`/soil/tests/${testId}/analysis`),

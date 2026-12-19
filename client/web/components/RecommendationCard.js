@@ -93,15 +93,6 @@ export function RecommendationView({ data, crop, onCropChange, loading = false }
             </div>
           ))}
 
-          {data.dose?.available && (
-            <div className="alert alert-success">
-              <strong>Indicative dose for paddy</strong> (units as in the training dataset):{" "}
-              {Object.entries(data.dose.doses)
-                .map(([k, v]) => `${k.replace("target_", "").toUpperCase()} ${v}`)
-                .join(" · ")}
-            </div>
-          )}
-
           {[...(data.crops?.notes || []), ...(data.fertilizer?.notes || [])].map((n, i) => (
             <p key={i} className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>
               ℹ️ {n}

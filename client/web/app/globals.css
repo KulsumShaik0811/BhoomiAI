@@ -1316,3 +1316,20 @@ h3 {
 .trend-date { font-size: 10px; fill: #66726a; }
 .trend-note { margin: 14px 2px 24px; font-size: 13px; }
 @media (min-width: 720px) { .trend-list { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- local weather ---------- */
+.weather-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+
+/* ---------- fertilizer plan ---------- */
+.plan-target { font-size: 14px; margin: 10px 0 8px; }
+.plan-table { border: 1px solid var(--line, #dfe5da); border-radius: 12px; overflow: hidden; }
+.plan-row { display: grid; grid-template-columns: 1.1fr 0.9fr 1.3fr 0.9fr; gap: 6px; padding: 10px 12px; font-size: 14px; align-items: center; }
+.plan-row + .plan-row { border-top: 1px solid var(--line, #e6ebe1); }
+.plan-head { background: #eef2ea; font-weight: 700; font-size: 12px; }
+.plan-total { background: #f3f7ef; font-weight: 700; }
+.plan-how { font-size: 14px; margin: 12px 0 4px; line-height: 1.5; }
+.plan-prices { margin-top: 10px; }
+.plan-prices summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.plan-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.weather-manual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 520px) { .weather-manual { grid-template-columns: 1fr; } }

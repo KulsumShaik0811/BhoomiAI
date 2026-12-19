@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnalysisView } from "../../components/AnalysisCard";
 import AnalyzingOverlay from "../../components/AnalyzingOverlay";
 import AppHeader from "../../components/AppHeader";
+import FertilizerPlanCard from "../../components/FertilizerPlanCard";
 import InstallButton from "../../components/InstallButton";
 import LabValuesForm, { EMPTY_LAB_VALUES, readLabValues } from "../../components/LabValuesForm";
 import PhotoCapture from "../../components/PhotoCapture";
@@ -247,6 +248,7 @@ function AnalyzeContent() {
               onCropChange={onCropChange}
               loading={recoLoading}
             />
+            <FertilizerPlanCard lab={result.snapshot.lab} crop={crop} />
 
             <section className="card result-actions" style={{ marginTop: 16 }}>
               {notice && (

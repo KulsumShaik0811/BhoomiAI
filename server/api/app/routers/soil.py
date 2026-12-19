@@ -15,7 +15,7 @@ from ..config import MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, UPLOAD_DIR
 from ..database import get_db
 from ..deps import get_current_user
 from ..models import SoilImage, SoilTest, User
-from ..schemas import AnalysisOut, SoilImageOut, SoilTestIn, SoilTestOut
+from ..schemas import AnalysisOut, FertilizerPlanIn, SoilImageOut, SoilTestIn, SoilTestOut
 from ..services.image_processing import (
     InvalidImage,
     decode_and_validate,
@@ -27,6 +27,7 @@ from ..services.image_processing import (
 )
 from ..services.ml_predict import get_engine, reload_models
 from ..services.consistency import check as check_consistency
+from ..services.fertilizer_plan import plan as fertilizer_plan
 from ..services.report import build_report_pdf
 from ..services.weather import WeatherError, fetch_climate
 from ..services.soil_analysis import analyse
@@ -187,6 +188,15 @@ def _preview_inputs(data: bytes, form: dict) -> tuple[SoilTestIn, np.ndarray]:
 
 def _weather(temperature, humidity, rainfall) -> dict:
     return {"temperature": temperature, "humidity": humidity, "rainfall": rainfall}
+
+
+@router.post("/fertilizer-plan")
+def fertilizer_plan_for(body: FertilizerPlanIn, user: User = Depends(get_current_user)):
+    """Kg, bags and rupee cost of urea, DAP and MOP for a crop and field area. Nothing is saved."""
+    ratings = analyse(**body.model_dump(include={"nitrogen", "phosphorus", "potassium", "ph", "organic_matter", "moisture"}))["ratings"]
+    levels = {r["key"]: r["level"] for r in ratings if r["key"] in ("nitrogen", "phosphorus", "potassium")}
+    prices = {"urea": body.urea_price, "dap": body.dap_price, "mop": body.mop_price}
+    return fertilizer_plan(body.crop, levels, body.area_acres, prices)
 
 
 @router.get("/weather")
